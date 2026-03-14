@@ -1,0 +1,13 @@
+/mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize/../visualize/maps/slab_mx_min.png
+/mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize/../visualize/maps/slab_mx_max.png
+/mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize/../visualize/maps/slab_my_min.png
+/mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize/../visualize/maps/slab_my_max.png
+/mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize/../visualize/maps/slab_mxy_max.png
+/mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize/../visualize/maps/slab_asx_top.png
+/mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize/../visualize/maps/slab_asy_top.png
+/mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize/../visualize/maps/slab_asx_bot.png
+/mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize/../visualize/maps/slab_asy_bot.png
+/mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize/../visualize/maps/deflections_vertical.png
+/mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize/../visualize/maps/deflections_horizontal.png
+/mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize/../visualize/maps/reactions_Fz_max.png
+/mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize/../visualize/maps/reactions_Fz_min.png
