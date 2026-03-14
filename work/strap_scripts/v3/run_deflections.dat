@@ -1,0 +1,5 @@
+MODEL 1 DIR D:\Users\mario\Desktop\claude\Aya_Strap\work\mario0_compliant
+LOADS
+SOLVE
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_deflections.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_compliant\deflections.csv
+END
