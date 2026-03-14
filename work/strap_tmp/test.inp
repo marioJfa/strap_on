@@ -1,0 +1,5 @@
+SELECT NODE ALL
+RESULTS D1 D2 D3
+COMBINATIONS Fd
+FORMAT FORMATTED
+OUTPUT D:\Users\mario\Desktop\claude\Aya_Strap\work\exported\test_output.txt

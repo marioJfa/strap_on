@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>STRAP Batch Scripts — How to Use</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 20px; color: #222; }
+  h1 { color: #1F4E79; border-bottom: 3px solid #1F4E79; padding-bottom: 10px; }
+  h2 { color: #2E75B6; margin-top: 30px; }
+  h3 { color: #1F4E79; }
+  code { background: #F4F4F4; padding: 2px 6px; border-radius: 3px; font-family: Consolas, monospace; font-size: 13px; }
+  pre { background: #1E1E1E; color: #D4D4D4; padding: 15px; border-radius: 5px; overflow-x: auto; font-size: 13px; }
+  .step { background: #E3F2FD; border-left: 5px solid #1565C0; padding: 12px 16px; margin: 15px 0; border-radius: 0 5px 5px 0; }
+  .warn { background: #FFF8E1; border-left: 5px solid #FF8F00; padding: 10px 14px; margin: 12px 0; }
+  .ok   { background: #E8F5E9; border-left: 5px solid #2E7D32; padding: 10px 14px; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 15px 0; }
+  th { background: #1F4E79; color: white; padding: 8px 12px; text-align: left; }
+  td { border: 1px solid #ddd; padding: 7px 12px; }
+  tr:nth-child(even) { background: #F5F9FF; }
+  .file { color: #0D47A1; font-weight: bold; font-family: Consolas; }
+</style>
+</head>
+<body>
+
+<h1>STRAP Batch Export Scripts</h1>
+<p>14-Story RC Building | ATIR STRAP | Phase 1–5 Data Export</p>
+
+<h2>Files in this folder</h2>
+<table>
+  <tr><th>File</th><th>Type</th><th>Purpose</th></tr>
+  <tr><td class="file">01_run_export.bat</td><td>Windows batch</td><td>Run all exports for floor model (mario0)</td></tr>
+  <tr><td class="file">02_run_full_building.bat</td><td>Windows batch</td><td>Export full 14-story building results</td></tr>
+  <tr><td class="file">01_export_slab_moments.inp</td><td>stbatch input</td><td>Slab moments, shear, As required</td></tr>
+  <tr><td class="file">02_export_beam_forces.inp</td><td>stbatch input</td><td>Beam forces and moments</td></tr>
+  <tr><td class="file">03_export_reactions_deflections.inp</td><td>stbatch input</td><td>Support reactions + node deflections</td></tr>
+  <tr><td class="file">04_export_full_building.inp</td><td>stbatch input</td><td>Seismic + base reactions (14-story)</td></tr>
+  <tr><td class="file">parse_strap_results.py</td><td>Python script</td><td>Parse exported TXT files → CSV + summary</td></tr>
+</table>
+
+<h2>Step-by-Step Instructions</h2>
+
+<div class="step">
+  <h3>Step 1 — Make sure the model is solved</h3>
+  <p>Open STRAP, load <strong>mario0</strong> model, and run the analysis (Solve → All load cases).
+  The result files <code>RESLT001.DAT</code>, <code>ELRES001.DAT</code>, <code>DFRES001.DAT</code> must exist and be up to date.</p>
+</div>
+
+<div class="step">
+  <h3>Step 2 — Run the floor model export</h3>
+  <p>Double-click or right-click → Run as Administrator:</p>
+  <pre>D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\01_run_export.bat</pre>
+  <p>This calls <code>stbatch.exe</code> three times and writes results to:</p>
+  <pre>D:\Users\mario\Desktop\claude\Aya_Strap\work\exported\</pre>
+</div>
+
+<div class="step">
+  <h3>Step 3 — Parse the results</h3>
+  <p>After the .bat runs successfully, open a terminal and run:</p>
+  <pre>python3 D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\parse_strap_results.py</pre>
+  <p>This will print a summary and create CSV files in <code>work/phase1/</code>.</p>
+</div>
+
+<div class="step">
+  <h3>Step 4 — Full building (14-story)</h3>
+  <p>Extract <strong>mario.ZIP</strong> to a folder, update the <code>MODEL_DIR</code> in <code>02_run_full_building.bat</code>, then run it.</p>
+</div>
+
+<h2>What gets exported</h2>
+<table>
+  <tr><th>Output File</th><th>Contents</th><th>Used In</th></tr>
+  <tr><td>slab_moments_ENVELOPE.txt</td><td>Mx, My, Mxy for all slab elements — envelope</td><td>Phase 1.3 (moments)</td></tr>
+  <tr><td>slab_moments_Fd.txt</td><td>Mx, My, Mxy under Fd combination</td><td>Phase 1.3</td></tr>
+  <tr><td>slab_As_required.txt</td><td>ASx, ASy (cm²/m) from STRAP concrete module</td><td>Phase 1.4 (reinforcement)</td></tr>
+  <tr><td>slab_shear.txt</td><td>Qx, Qy shear forces in slab</td><td>Phase 1.4</td></tr>
+  <tr><td>beam_forces_ENVELOPE.txt</td><td>M2, M3, V2, V3 — all beams, all combos</td><td>Phase 2.2, Phase 3</td></tr>
+  <tr><td>reactions_ENVELOPE.txt</td><td>Fx, Fy, Fz, Mx, My, Mz at all supports</td><td>Phase 5.1</td></tr>
+  <tr><td>deflections_Fsus.txt</td><td>Node displacements under sustained load</td><td>Phase 1.2 (creep check)</td></tr>
+  <tr><td>deflections_ENVELOPE.txt</td><td>Max/min deflections all combos</td><td>Phase 1.2</td></tr>
+  <tr><td>base_reactions_EQX/Y.txt</td><td>Base shear + overturning (seismic)</td><td>Phase 4 + 5</td></tr>
+  <tr><td>story_drift_EQX/Y.txt</td><td>Story displacements for drift check</td><td>Phase 4.5</td></tr>
+</table>
+
+<h2>Troubleshooting</h2>
+<div class="warn">
+  <strong>stbatch.exe returns error:</strong> The model must be fully solved before export.
+  Open STRAP → Solve All → then run the batch.
+</div>
+<div class="warn">
+  <strong>Empty output files:</strong> Combination names in the .inp files must match exactly what's in your COMB001.DAT.
+  Current names: <code>Fd</code>, <code>Fd_max</code>, <code>Fsus</code>, <code>Shirot</code>.
+  Check COMB001.DAT if names differ.
+</div>
+<div class="ok">
+  <strong>After successful export:</strong> Run <code>parse_strap_results.py</code> to get a summary table and
+  CSV files, then the Phase 1 Excel tables will be updated with real FEM values.
+</div>
+
+</body>
+</html>

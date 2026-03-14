@@ -1,0 +1,10 @@
+﻿Zone/Panel,Span (m),t (cm),Creep φ,SW (kN/m²),SDL (kN/m²),LL (kN/m²),q_total (kN/m²),q_quasi (kN/m²),"Ec,eff (GPa)",δ_short (mm),δ_long-term (mm),L/250 limit (mm),L/500 limit (mm),Total Check,Post-Const Check
+Zone A — Main Interior (4.5×5.0m),5.0,24,2.0,6.0,3.96,1.47,11.43,10.03,10.3,1.7,4.7,20.0,10.0,PASS,PASS
+Zone A — Main Interior (5.0×6.5m),6.5,24,2.0,6.0,3.96,1.47,11.43,10.03,10.3,5.0,13.5,26.0,13.0,PASS,⚠ FAIL
+Zone A — Main Interior (3.8×5.0m),5.0,24,2.0,6.0,3.96,1.47,11.43,10.03,10.3,1.7,4.7,20.0,10.0,PASS,PASS
+Zone B — Balcony South (1.7×3.5m),3.5,27,2.0,6.75,2.49,3.43,12.67,10.78,11.0,0.3,0.8,14.0,7.0,PASS,PASS
+Zone C — Balcony North (1.7×3.5m),3.5,27,2.0,6.75,2.49,3.43,12.67,10.78,11.0,0.3,0.8,14.0,7.0,PASS,PASS
+Zone D — Staircase Core (2.5×4.0m),4.0,24,2.0,6.0,3.96,1.47,11.43,10.03,10.3,0.7,1.9,16.0,8.0,PASS,PASS
+,,,,,,,,,,,,,,,
+NOTE: Zone A (6.5m span) post-construction δ=13.5mm > L/500=13.0mm — Consider thicker slab or shorter span,,,,,,,,,,,,,,,
+NOTE: LL=1.47 kN/m² is below IS 1225 minimum of 2.0 kN/m² — VERIFY with engineer,,,,,,,,,,,,,,,

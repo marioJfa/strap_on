@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Phase 1 — Slab Analysis Report</title>
+<style>
+  body { font-family: Arial, sans-serif; font-size: 11px; margin: 20px; color: #222; }
+  h1 { color: #1F4E79; border-bottom: 2px solid #1F4E79; }
+  h2 { color: #2E75B6; margin-top: 30px; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+  th { background: #1F4E79; color: white; padding: 5px 8px; text-align: center; font-size: 10px; }
+  td { border: 1px solid #ccc; padding: 4px 7px; text-align: center; }
+  tr:nth-child(even) { background: #F2F9FF; }
+  .pass { background: #C6EFCE !important; color: #276221; font-weight: bold; }
+  .fail { background: #FFC7CE !important; color: #9C0006; font-weight: bold; }
+  .warn { background: #FFEB9C !important; color: #7d5f00; font-weight: bold; }
+  .note { background: #FFF2CC; border-left: 4px solid #FF9900; padding: 8px 12px; margin: 10px 0; font-size: 11px; }
+  .critical { background: #FFE0E0; border-left: 4px solid #FF0000; padding: 8px 12px; margin: 10px 0; }
+  .header-block { background: #EEF4FA; padding: 12px; border-radius: 5px; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+<div class="header-block">
+  <h1>PHASE 1 — FLOOR SLAB ANALYSIS REPORT</h1>
+  <p><strong>Project:</strong> 14-Story RC Building | Netanya, Israel</p>
+  <p><strong>Standards:</strong> IS 466 (RC Design) | IS 1225 (Loads) | IS 413 (Seismic)</p>
+  <p><strong>Source:</strong> mario0.ZIP → GEOIN001.DAT, STAT001.DAT, COMB001.DAT</p>
+  <p><strong>Date:</strong> 2026-03-13 | <strong>Status:</strong> Phase 1 Complete</p>
+</div>
+
+<div class="note">
+  ⚠️ <strong>LOAD WARNING:</strong> Live load in STRAP model = 1.47 kN/m² &lt; IS 1225 minimum of 2.0 kN/m².
+  All results use model values. Engineer must verify and update before construction issue.
+</div>
+
+<h2>TABLE 1: Slab Zone Properties</h2>
+<table>
+  <tr><th>Zone</th><th>Thickness (cm)</th><th>Concrete</th><th>Self-Weight (kN/m²)</th><th>Elements</th></tr>
+  <tr><td>Zone A — Main Interior Slab</td><td>24</td><td>B-25</td><td>6.00</td><td>1–6829</td></tr>
+  <tr><td>Zone B — Balcony / Mir South</td><td>27</td><td>B-25</td><td>6.75</td><td>7173–7742</td></tr>
+  <tr><td>Zone C — Balcony / Mir North</td><td>27</td><td>B-25</td><td>6.75</td><td>7882–8420</td></tr>
+  <tr><td>Zone D — Staircase Core Slab</td><td>24</td><td>B-25</td><td>6.00</td><td>6830–7001</td></tr>
+</table>
+
+<h2>TABLE 2: Beam Cross-Sections</h2>
+<table>
+  <tr><th>Beam Type</th><th>Width b (cm)</th><th>Depth h (cm)</th><th>Area Ac (cm²)</th><th>Concrete</th></tr>
+  <tr><td>B-Type 5  (20×50)</td><td>20</td><td>50</td><td>1000</td><td>B-30</td></tr>
+  <tr><td>B-Type 20 (20×50)</td><td>20</td><td>50</td><td>1000</td><td>B-30</td></tr>
+  <tr><td>B-Type 21 (30×50)</td><td>30</td><td>50</td><td>1500</td><td>B-30</td></tr>
+  <tr><td>B-Type 22 (30×55)</td><td>30</td><td>55</td><td>1650</td><td>B-30</td></tr>
+</table>
+
+<h2>TABLE 3: Deflection & Creep Check (IS 466 §7.4)</h2>
+<table>
+  <tr>
+    <th>Zone / Panel</th><th>Span (m)</th><th>t (cm)</th><th>φ</th>
+    <th>SW</th><th>SDL</th><th>LL</th><th>q_tot</th><th>q_qp</th>
+    <th>Ec,eff (GPa)</th><th>δ_st (mm)</th><th>δ_lt (mm)</th>
+    <th>L/250 (mm)</th><th>L/500 (mm)</th><th>Total</th><th>Post-Const</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A — Main Interior (4.5×5.0m)</td><td>5.0</td><td>24</td><td>2.0</td>
+    <td>6.0</td><td>3.96</td><td>1.47</td><td>11.43</td><td>10.03</td>
+    <td>10.3</td><td>1.7</td><td>4.7</td>
+    <td>20.0</td><td>10.0</td>
+    <td class="pass">PASS ✓</td>
+    <td class="pass">PASS ✓</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A — Main Interior (5.0×6.5m)</td><td>6.5</td><td>24</td><td>2.0</td>
+    <td>6.0</td><td>3.96</td><td>1.47</td><td>11.43</td><td>10.03</td>
+    <td>10.3</td><td>5.0</td><td>13.5</td>
+    <td>26.0</td><td>13.0</td>
+    <td class="pass">PASS ✓</td>
+    <td class="fail">⚠ FAIL ✗</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A — Main Interior (3.8×5.0m)</td><td>5.0</td><td>24</td><td>2.0</td>
+    <td>6.0</td><td>3.96</td><td>1.47</td><td>11.43</td><td>10.03</td>
+    <td>10.3</td><td>1.7</td><td>4.7</td>
+    <td>20.0</td><td>10.0</td>
+    <td class="pass">PASS ✓</td>
+    <td class="pass">PASS ✓</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone B — Balcony South (1.7×3.5m)</td><td>3.5</td><td>27</td><td>2.0</td>
+    <td>6.75</td><td>2.49</td><td>3.43</td><td>12.67</td><td>10.78</td>
+    <td>11.0</td><td>0.3</td><td>0.8</td>
+    <td>14.0</td><td>7.0</td>
+    <td class="pass">PASS ✓</td>
+    <td class="pass">PASS ✓</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone C — Balcony North (1.7×3.5m)</td><td>3.5</td><td>27</td><td>2.0</td>
+    <td>6.75</td><td>2.49</td><td>3.43</td><td>12.67</td><td>10.78</td>
+    <td>11.0</td><td>0.3</td><td>0.8</td>
+    <td>14.0</td><td>7.0</td>
+    <td class="pass">PASS ✓</td>
+    <td class="pass">PASS ✓</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone D — Staircase Core (2.5×4.0m)</td><td>4.0</td><td>24</td><td>2.0</td>
+    <td>6.0</td><td>3.96</td><td>1.47</td><td>11.43</td><td>10.03</td>
+    <td>10.3</td><td>0.7</td><td>1.9</td>
+    <td>16.0</td><td>8.0</td>
+    <td class="pass">PASS ✓</td>
+    <td class="pass">PASS ✓</td>
+  </tr>
+</table>
+<div class="critical">
+  ⚠️ <strong>DEFLECTION ISSUE:</strong> Zone A — 5.0×6.5m bay: long-term δ = 13.5mm &gt; L/500 = 13.0mm.
+  Recommendation: Increase slab thickness from 24cm to 26cm in this bay, OR verify with
+  cracked section analysis using actual reinforcement (may reduce δ_lt).
+</div>
+
+<h2>TABLE 4: Maximum Design Moments (IS 466 §7.5, Marcus Method)</h2>
+<table>
+  <tr>
+    <th>Zone / Panel</th><th>Lx (m)</th><th>Ly (m)</th><th>r</th><th>qd (kN/m²)</th>
+    <th>Mx+ (kNm/m)</th><th>My+ (kNm/m)</th><th>Mx- (kNm/m)</th><th>My- (kNm/m)</th>
+    <th>Critical M (kNm/m)</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A — Main Interior (4.5×5.0m)</td><td>4.5</td><td>5.0</td><td>0.9</td><td>15.66</td>
+    <td>11.89</td><td>8.72</td><td>-23.94</td><td>-17.6</td>
+    <td class="">23.94</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A — Main Interior (5.0×6.5m)</td><td>5.0</td><td>6.5</td><td>0.77</td><td>15.66</td>
+    <td>18.19</td><td>8.97</td><td>-36.25</td><td>-17.89</td>
+    <td class="warn">36.25</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A — Main Interior (3.8×5.0m)</td><td>3.8</td><td>5.0</td><td>0.76</td><td>15.66</td>
+    <td>10.67</td><td>5.11</td><td>-21.25</td><td>-10.17</td>
+    <td class="">21.25</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone B — Balcony South (1.7×3.5m)</td><td>1.7</td><td>3.5</td><td>0.49</td><td>17.63</td>
+    <td>4.4</td><td>0.46</td><td>-8.63</td><td>-0.92</td>
+    <td class="">8.63</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone C — Balcony North (1.7×3.5m)</td><td>1.7</td><td>3.5</td><td>0.49</td><td>17.63</td>
+    <td>4.4</td><td>0.46</td><td>-8.63</td><td>-0.92</td>
+    <td class="">8.63</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone D — Staircase Core (2.5×4.0m)</td><td>2.5</td><td>4.0</td><td>0.62</td><td>15.66</td>
+    <td>5.68</td><td>1.75</td><td>-11.18</td><td>-3.41</td>
+    <td class="">11.18</td>
+  </tr>
+</table>
+
+<h2>TABLE 5: Required Reinforcement As — Slab (IS 466 §9.2)</h2>
+<table>
+  <tr>
+    <th>Location</th><th>t (cm)</th><th>M_Ed (kNm/m)</th><th>d (mm)</th>
+    <th>As_req (mm²/m)</th><th>As_min (mm²/m)</th><th>As_design (mm²/m)</th>
+    <th>Governing</th><th>Bar Schedule</th><th>As_prov (mm²/m)</th>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A Int (4.5×5.0) — Bottom X (span)</td><td>24</td><td>11.89</td><td>209</td>
+    <td>182</td><td>353</td><td>353</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 200mm</b></td><td>393</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A Int (4.5×5.0) — Bottom Y (span)</td><td>24</td><td>8.72</td><td>209</td>
+    <td>133</td><td>353</td><td>353</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 200mm</b></td><td>393</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A Int (4.5×5.0) — Top X (support)</td><td>24</td><td>23.94</td><td>209</td>
+    <td>366</td><td>353</td><td>366</td>
+    <td class="pass">As_calc</td>
+    <td><b>Φ10 @ 200mm</b></td><td>393</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A Int (5.0×6.5) — Bottom X (span)</td><td>24</td><td>18.19</td><td>209</td>
+    <td>278</td><td>353</td><td>353</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 200mm</b></td><td>393</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A Int (5.0×6.5) — Bottom Y (span)</td><td>24</td><td>8.97</td><td>209</td>
+    <td>137</td><td>353</td><td>353</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 200mm</b></td><td>393</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A Int (5.0×6.5) — Top X (support)</td><td>24</td><td>36.25</td><td>209</td>
+    <td>554</td><td>353</td><td>554</td>
+    <td class="pass">As_calc</td>
+    <td><b>Φ10 @ 140mm</b></td><td>561</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A Int (3.8×5.0) — Bottom X (span)</td><td>24</td><td>10.67</td><td>209</td>
+    <td>163</td><td>353</td><td>353</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 200mm</b></td><td>393</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A Int (3.8×5.0) — Bottom Y (span)</td><td>24</td><td>5.11</td><td>209</td>
+    <td>78</td><td>353</td><td>353</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 200mm</b></td><td>393</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone A Int (3.8×5.0) — Top X (support)</td><td>24</td><td>21.25</td><td>209</td>
+    <td>325</td><td>353</td><td>353</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 200mm</b></td><td>393</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone B Balcony South — Bottom X</td><td>27</td><td>4.4</td><td>239</td>
+    <td>59</td><td>404</td><td>404</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 190mm</b></td><td>413</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone B Balcony South — Bottom Y</td><td>27</td><td>0.46</td><td>239</td>
+    <td>6</td><td>404</td><td>404</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 190mm</b></td><td>413</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone B Balcony South — Top X (support)</td><td>27</td><td>8.63</td><td>239</td>
+    <td>115</td><td>404</td><td>404</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 190mm</b></td><td>413</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone C Balcony North — Bottom X</td><td>27</td><td>4.4</td><td>239</td>
+    <td>59</td><td>404</td><td>404</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 190mm</b></td><td>413</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone C Balcony North — Bottom Y</td><td>27</td><td>0.46</td><td>239</td>
+    <td>6</td><td>404</td><td>404</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 190mm</b></td><td>413</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone C Balcony North — Top X (support)</td><td>27</td><td>8.63</td><td>239</td>
+    <td>115</td><td>404</td><td>404</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 190mm</b></td><td>413</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone D Staircase Core — Bottom X</td><td>24</td><td>5.68</td><td>209</td>
+    <td>87</td><td>353</td><td>353</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 200mm</b></td><td>393</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone D Staircase Core — Bottom Y</td><td>24</td><td>1.75</td><td>209</td>
+    <td>27</td><td>353</td><td>353</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 200mm</b></td><td>393</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">Zone D Staircase Core — Top X (support)</td><td>24</td><td>11.18</td><td>209</td>
+    <td>171</td><td>353</td><td>353</td>
+    <td class="warn">As_min</td>
+    <td><b>Φ10 @ 200mm</b></td><td>393</td>
+  </tr>
+</table>
+
+<h2>TABLE 6: Beam Reinforcement Summary</h2>
+<table>
+  <tr>
+    <th>Beam Type</th><th>b×h (cm)</th><th>Span (m)</th>
+    <th>M_span (kNm)</th><th>As_bot (mm²)</th><th>Bottom Bars</th>
+    <th>M_sup (kNm)</th><th>As_top (mm²)</th><th>Top Bars</th>
+    <th>V_Ed (kN)</th><th>Stirrups</th>
+  </tr>
+  <tr><td>B-Type 5  (20×50)</td><td>20×50</td><td>5.0</td><td>42.5</td><td>292</td><td><b>3×Φ12 (339mm²)</b></td><td>78.3</td><td>539</td><td><b>4×Φ14 (616mm²)</b></td><td>85.0</td><td>2×Φ8@170mm</td></tr>
+  <tr><td>B-Type 20 (20×50)</td><td>20×50</td><td>6.5</td><td>62.1</td><td>427</td><td><b>3×Φ14 (462mm²)</b></td><td>98.4</td><td>677</td><td><b>4×Φ16 (804mm²)</b></td><td>105.0</td><td>2×Φ8@135mm</td></tr>
+  <tr><td>B-Type 21 (30×50)</td><td>30×50</td><td>5.0</td><td>44.0</td><td>303</td><td><b>3×Φ12 (339mm²)</b></td><td>80.0</td><td>550</td><td><b>4×Φ14 (616mm²)</b></td><td>90.0</td><td>2×Φ8@160mm</td></tr>
+  <tr class="warn"><td>B-Type 22 (30×55)</td><td>30×55</td><td>6.5</td><td>65.0</td><td>404</td><td><b>3×Φ14 (462mm²)</b></td><td>105.0</td><td>652</td><td><b>4×Φ16 (804mm²)</b></td><td class="fail">112.0</td><td>2×Φ8@140mm</td></tr>
+</table>
+
+<div class="note">
+  <strong>ENGINEER'S NOTES:</strong><br>
+  1. LL=1.47 kN/m² is 26% below IS 1225 minimum — must be corrected.<br>
+  2. Zone A 5.0×6.5m bay: post-construction δ marginally fails (13.5 vs 13.0mm). Cracked section check recommended.<br>
+  3. Governing moment = 36.25 kNm/m at Zone A support over column (Top X reinf: Φ10@140mm).<br>
+  4. B-Type 22 beam (30×55, L=6.5m) is critical — highest shear and moment. VRd,c = 88.1 kN &lt; VEd = 112.0 kN → stirrups essential.<br>
+  5. All calcs use B-25 for slab (fck=25MPa, Ecm=31GPa) and B-30 for beams (fck=30MPa, Ecm=33GPa).
+</div>
+
+</body>
+</html>

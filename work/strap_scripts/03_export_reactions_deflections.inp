@@ -1,0 +1,41 @@
+; ─────────────────────────────────────────────────────────────────────────────
+; STRAP BATCH SCRIPT 03 — Support Reactions & Nodal Deflections
+; Model: mario0 (single floor) — also works on full building mario.ZIP
+; ─────────────────────────────────────────────────────────────────────────────
+
+; ── Support reactions (columns, walls) ───────────────────────
+SELECT REST ALL
+
+RESULTS FX FY FZ MX MY MZ
+COMBINATIONS Fd
+FORMAT FORMATTED
+OUTPUT ..\exported\reactions_Fd.txt
+
+RESULTS FX FY FZ MX MY MZ
+COMBINATIONS Fd_max
+FORMAT FORMATTED
+OUTPUT ..\exported\reactions_Fdmax.txt
+
+RESULTS FX FY FZ MX MY MZ
+COMBINATIONS ENVELOPE
+FORMAT FORMATTED
+OUTPUT ..\exported\reactions_ENVELOPE.txt
+
+; ── Nodal deflections (vertical = FZ direction) ───────────────
+SELECT NODE ALL
+
+RESULTS D1 D2 D3
+COMBINATIONS Fsus
+FORMAT FORMATTED
+OUTPUT ..\exported\deflections_Fsus.txt
+
+RESULTS D1 D2 D3
+COMBINATIONS Fd_max
+FORMAT FORMATTED
+OUTPUT ..\exported\deflections_Fdmax.txt
+
+; ── Deflection envelope ───────────────────────────────────────
+RESULTS D1 D2 D3
+COMBINATIONS ENVELOPE
+FORMAT FORMATTED
+OUTPUT ..\exported\deflections_ENVELOPE.txt

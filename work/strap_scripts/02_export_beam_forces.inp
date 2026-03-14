@@ -1,0 +1,31 @@
+; ─────────────────────────────────────────────────────────────────────────────
+; STRAP BATCH SCRIPT 02 — Beam Forces, Moments & Shear
+; Model: mario0 (single floor)
+; Extracts: M2, M3, V2, V3, AXIAL for ALL beams (B-1 to B-9 types)
+; ─────────────────────────────────────────────────────────────────────────────
+
+SELECT BEAM ALL
+
+; ── Bending moments & shear (Fd) ─────────────────────────────
+RESULTS M2 M3 V2 V3 AXIAL TORSION
+COMBINATIONS Fd
+FORMAT FORMATTED
+OUTPUT ..\exported\beam_forces_Fd.txt
+
+; ── Fd_max combination ────────────────────────────────────────
+RESULTS M2 M3 V2 V3 AXIAL
+COMBINATIONS Fd_max
+FORMAT FORMATTED
+OUTPUT ..\exported\beam_forces_Fdmax.txt
+
+; ── Envelope over all combinations ───────────────────────────
+RESULTS M2 M3 V2 V3 AXIAL
+COMBINATIONS ENVELOPE
+FORMAT FORMATTED
+OUTPUT ..\exported\beam_forces_ENVELOPE.txt
+
+; ── Sustained load (for creep/deflection) ─────────────────────
+RESULTS M2 M3 V2 V3
+COMBINATIONS Fsus
+FORMAT FORMATTED
+OUTPUT ..\exported\beam_forces_Fsus.txt

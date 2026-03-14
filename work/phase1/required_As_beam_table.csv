@@ -1,0 +1,7 @@
+﻿Beam Type,b×h (cm),Span (m),M_span (kNm),As_bot (mm²),Bottom Bars,M_sup (kNm),As_top (mm²),Top Bars,V_Ed (kN),VRd_c (kN),Stirrups,Notes
+B-Type 5  (20×50),20×50,5.0,42.5,292,3×Φ12 (339mm²) → use 4×Φ10=314mm² (use As_min),78.3,539,4×Φ14 (616mm²),85.0,52.3,2×Φ8@170mm,Shear: stirrups required
+B-Type 20 (20×50),20×50,6.5,62.1,427,3×Φ14 (462mm²),98.4,677,4×Φ16 (804mm²),105.0,52.3,2×Φ8@135mm,Shear: stirrups required
+B-Type 21 (30×50),30×50,5.0,44.0,303,3×Φ12 (339mm²),80.0,550,4×Φ14 (616mm²),90.0,78.4,2×Φ8@160mm,
+B-Type 22 (30×55),30×55,6.5,65.0,404,3×Φ14 (462mm²),105.0,652,4×Φ16 (804mm²),112.0,88.1,2×Φ8@140mm,⚠ Critical — max shear & moment
+,,,,,,,,,,,,
+"NOTE: fyd=348MPa (B400), cover=30mm for beams",,,,,,,,,,,,

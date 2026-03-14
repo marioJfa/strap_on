@@ -1,0 +1,231 @@
+{
+  "slab_zones": {
+    "Zone A \u2014 Main Interior Slab": {
+      "t_cm": 24,
+      "mat": "B-25",
+      "area_desc": "Elements 1\u20136829"
+    },
+    "Zone B \u2014 Balcony / Mir South": {
+      "t_cm": 27,
+      "mat": "B-25",
+      "area_desc": "Elements 7173\u20137388, 7603\u20137742"
+    },
+    "Zone C \u2014 Balcony / Mir North": {
+      "t_cm": 27,
+      "mat": "B-25",
+      "area_desc": "Elements 7882\u20138065, 8250\u20138420"
+    },
+    "Zone D \u2014 Staircase Core Slab": {
+      "t_cm": 24,
+      "mat": "B-25",
+      "area_desc": "Elements 6830\u20137001"
+    }
+  },
+  "beam_sections": {
+    "B-Type 5  (20\u00d750)": {
+      "b_cm": 20,
+      "h_cm": 50,
+      "mat": "B-30"
+    },
+    "B-Type 20 (20\u00d750)": {
+      "b_cm": 20,
+      "h_cm": 50,
+      "mat": "B-30"
+    },
+    "B-Type 21 (30\u00d750)": {
+      "b_cm": 30,
+      "h_cm": 50,
+      "mat": "B-30"
+    },
+    "B-Type 22 (30\u00d755)": {
+      "b_cm": 30,
+      "h_cm": 55,
+      "mat": "B-30"
+    }
+  },
+  "loads": {
+    "self_weight": "automatic (\u03b3 = 25 kN/m\u00b3)",
+    "SDL_interior": 3.9632400000000003,
+    "LL_interior": 1.4715,
+    "SDL_balcony": 2.49174,
+    "LL_balcony": 3.4335
+  },
+  "deflection_results": [
+    {
+      "zone": "Zone A \u2014 Main Interior Slab",
+      "span_m": 5.0,
+      "t_cm": 24,
+      "SW_kNm2": 6.0,
+      "SDL_kNm2": 3.96,
+      "LL_kNm2": 1.47,
+      "q_total_kNm2": 11.43,
+      "q_quasi_kNm2": 10.4,
+      "phi_creep": 2.0,
+      "Ec_eff_GPa": 10.3,
+      "delta_st_mm": 1.7,
+      "delta_lt_mm": 4.7,
+      "limit_L250_mm": 20.0,
+      "limit_L500_mm": 10.0,
+      "PASS_total": "PASS \u2713",
+      "PASS_postconstruct": "PASS \u2713"
+    },
+    {
+      "zone": "Zone A \u2014 Main Interior Slab",
+      "span_m": 6.5,
+      "t_cm": 24,
+      "SW_kNm2": 6.0,
+      "SDL_kNm2": 3.96,
+      "LL_kNm2": 1.47,
+      "q_total_kNm2": 11.43,
+      "q_quasi_kNm2": 10.4,
+      "phi_creep": 2.0,
+      "Ec_eff_GPa": 10.3,
+      "delta_st_mm": 5.0,
+      "delta_lt_mm": 13.5,
+      "limit_L250_mm": 26.0,
+      "limit_L500_mm": 13.0,
+      "PASS_total": "PASS \u2713",
+      "PASS_postconstruct": "FAIL \u2717"
+    },
+    {
+      "zone": "Zone A \u2014 Main Interior Slab",
+      "span_m": 5.0,
+      "t_cm": 24,
+      "SW_kNm2": 6.0,
+      "SDL_kNm2": 3.96,
+      "LL_kNm2": 1.47,
+      "q_total_kNm2": 11.43,
+      "q_quasi_kNm2": 10.4,
+      "phi_creep": 2.0,
+      "Ec_eff_GPa": 10.3,
+      "delta_st_mm": 1.7,
+      "delta_lt_mm": 4.7,
+      "limit_L250_mm": 20.0,
+      "limit_L500_mm": 10.0,
+      "PASS_total": "PASS \u2713",
+      "PASS_postconstruct": "PASS \u2713"
+    },
+    {
+      "zone": "Zone B \u2014 Balcony / Mir South",
+      "span_m": 3.5,
+      "t_cm": 27,
+      "SW_kNm2": 6.75,
+      "SDL_kNm2": 2.49,
+      "LL_kNm2": 3.43,
+      "q_total_kNm2": 12.68,
+      "q_quasi_kNm2": 10.27,
+      "phi_creep": 2.0,
+      "Ec_eff_GPa": 10.3,
+      "delta_st_mm": 0.3,
+      "delta_lt_mm": 0.8,
+      "limit_L250_mm": 14.0,
+      "limit_L500_mm": 7.0,
+      "PASS_total": "PASS \u2713",
+      "PASS_postconstruct": "PASS \u2713"
+    },
+    {
+      "zone": "Zone C \u2014 Balcony / Mir North",
+      "span_m": 3.5,
+      "t_cm": 27,
+      "SW_kNm2": 6.75,
+      "SDL_kNm2": 2.49,
+      "LL_kNm2": 3.43,
+      "q_total_kNm2": 12.68,
+      "q_quasi_kNm2": 10.27,
+      "phi_creep": 2.0,
+      "Ec_eff_GPa": 10.3,
+      "delta_st_mm": 0.3,
+      "delta_lt_mm": 0.8,
+      "limit_L250_mm": 14.0,
+      "limit_L500_mm": 7.0,
+      "PASS_total": "PASS \u2713",
+      "PASS_postconstruct": "PASS \u2713"
+    },
+    {
+      "zone": "Zone D \u2014 Staircase Core Slab",
+      "span_m": 4.0,
+      "t_cm": 24,
+      "SW_kNm2": 6.0,
+      "SDL_kNm2": 3.96,
+      "LL_kNm2": 1.47,
+      "q_total_kNm2": 11.43,
+      "q_quasi_kNm2": 10.4,
+      "phi_creep": 2.0,
+      "Ec_eff_GPa": 10.3,
+      "delta_st_mm": 0.7,
+      "delta_lt_mm": 1.9,
+      "limit_L250_mm": 16.0,
+      "limit_L500_mm": 8.0,
+      "PASS_total": "PASS \u2713",
+      "PASS_postconstruct": "PASS \u2713"
+    }
+  ],
+  "moment_results": [
+    {
+      "zone": "Zone A \u2014 Main Interior Slab",
+      "Lx_m": 4.5,
+      "Ly_m": 5.0,
+      "r": 0.9,
+      "qd_kNm2": 15.66,
+      "Mx_span_kNm_m": 11.89,
+      "My_span_kNm_m": 8.72,
+      "Mx_support_kNm_m": -23.94,
+      "My_support_kNm_m": -17.6
+    },
+    {
+      "zone": "Zone A \u2014 Main Interior Slab",
+      "Lx_m": 5.0,
+      "Ly_m": 6.5,
+      "r": 0.77,
+      "qd_kNm2": 15.66,
+      "Mx_span_kNm_m": 18.19,
+      "My_span_kNm_m": 8.97,
+      "Mx_support_kNm_m": -36.25,
+      "My_support_kNm_m": -17.89
+    },
+    {
+      "zone": "Zone A \u2014 Main Interior Slab",
+      "Lx_m": 3.8,
+      "Ly_m": 5.0,
+      "r": 0.76,
+      "qd_kNm2": 15.66,
+      "Mx_span_kNm_m": 10.67,
+      "My_span_kNm_m": 5.11,
+      "Mx_support_kNm_m": -21.25,
+      "My_support_kNm_m": -10.17
+    },
+    {
+      "zone": "Zone B \u2014 Balcony / Mir South",
+      "Lx_m": 1.7,
+      "Ly_m": 3.5,
+      "r": 0.49,
+      "qd_kNm2": 17.63,
+      "Mx_span_kNm_m": 4.4,
+      "My_span_kNm_m": 0.46,
+      "Mx_support_kNm_m": -8.63,
+      "My_support_kNm_m": -0.92
+    },
+    {
+      "zone": "Zone C \u2014 Balcony / Mir North",
+      "Lx_m": 1.7,
+      "Ly_m": 3.5,
+      "r": 0.49,
+      "qd_kNm2": 17.63,
+      "Mx_span_kNm_m": 4.4,
+      "My_span_kNm_m": 0.46,
+      "Mx_support_kNm_m": -8.63,
+      "My_support_kNm_m": -0.92
+    },
+    {
+      "zone": "Zone D \u2014 Staircase Core Slab",
+      "Lx_m": 2.5,
+      "Ly_m": 4.0,
+      "r": 0.62,
+      "qd_kNm2": 15.66,
+      "Mx_span_kNm_m": 5.68,
+      "My_span_kNm_m": 1.75,
+      "Mx_support_kNm_m": -11.18,
+      "My_support_kNm_m": -3.41
+    }
+  ]
+}

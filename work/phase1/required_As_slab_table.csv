@@ -1,0 +1,19 @@
+﻿Location,t (cm),M_Ed (kNm/m),d (mm),z=0.9d (mm),As_req (mm²/m),As_min (mm²/m),As_max (mm²/m),As_design (mm²/m),Governing,Bar Schedule,As_provided (mm²/m),Utilization (%)
+Zone A Int (4.5×5.0) — Bottom X (span),24,11.89,209,188,182,353,9600,353,As_min,Φ10 @ 200mm,393.0,89.8%
+Zone A Int (4.5×5.0) — Bottom Y (span),24,8.72,209,188,133,353,9600,353,As_min,Φ10 @ 200mm,393.0,89.8%
+Zone A Int (4.5×5.0) — Top X (support),24,23.94,209,188,366,353,9600,366,As_calc,Φ10 @ 200mm,393.0,93.1%
+Zone A Int (5.0×6.5) — Bottom X (span),24,18.19,209,188,278,353,9600,353,As_min,Φ10 @ 200mm,393.0,89.8%
+Zone A Int (5.0×6.5) — Bottom Y (span),24,8.97,209,188,137,353,9600,353,As_min,Φ10 @ 200mm,393.0,89.8%
+Zone A Int (5.0×6.5) — Top X (support),24,36.25,209,188,554,353,9600,554,As_calc,Φ10 @ 140mm,561.0,98.8%
+Zone A Int (3.8×5.0) — Bottom X (span),24,10.67,209,188,163,353,9600,353,As_min,Φ10 @ 200mm,393.0,89.8%
+Zone A Int (3.8×5.0) — Bottom Y (span),24,5.11,209,188,78,353,9600,353,As_min,Φ10 @ 200mm,393.0,89.8%
+Zone A Int (3.8×5.0) — Top X (support),24,21.25,209,188,325,353,9600,353,As_min,Φ10 @ 200mm,393.0,89.8%
+Zone B Balcony South — Bottom X,27,4.4,239,215,59,404,10800,404,As_min,Φ10 @ 190mm,413.0,97.8%
+Zone B Balcony South — Bottom Y,27,0.46,239,215,6,404,10800,404,As_min,Φ10 @ 190mm,413.0,97.8%
+Zone B Balcony South — Top X (support),27,8.63,239,215,115,404,10800,404,As_min,Φ10 @ 190mm,413.0,97.8%
+Zone C Balcony North — Bottom X,27,4.4,239,215,59,404,10800,404,As_min,Φ10 @ 190mm,413.0,97.8%
+Zone C Balcony North — Bottom Y,27,0.46,239,215,6,404,10800,404,As_min,Φ10 @ 190mm,413.0,97.8%
+Zone C Balcony North — Top X (support),27,8.63,239,215,115,404,10800,404,As_min,Φ10 @ 190mm,413.0,97.8%
+Zone D Staircase Core — Bottom X,24,5.68,209,188,87,353,9600,353,As_min,Φ10 @ 200mm,393.0,89.8%
+Zone D Staircase Core — Bottom Y,24,1.75,209,188,27,353,9600,353,As_min,Φ10 @ 200mm,393.0,89.8%
+Zone D Staircase Core — Top X (support),24,11.18,209,188,171,353,9600,353,As_min,Φ10 @ 200mm,393.0,89.8%

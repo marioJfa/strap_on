@@ -1,0 +1,49 @@
+; ─────────────────────────────────────────────────────────────────────────────
+; STRAP BATCH SCRIPT 01 — Slab Element Moments & Required Reinforcement
+; Model: mario0 (single floor)
+; Extracts: Mx, My, Mxy (kNm/m) + ASx, ASy (cm²/m) for ALL slab elements
+; Run via: 01_run_export.bat
+; ─────────────────────────────────────────────────────────────────────────────
+
+SELECT ELEM ALL
+
+; ── Moments (kNm/m) ──────────────────────────────────────────
+RESULTS MX MY MXY
+COMBINATIONS Fd Fd_max
+FORMAT FORMATTED
+OUTPUT ..\exported\slab_moments_Fd.txt
+
+RESULTS MX MY MXY
+COMBINATIONS Fsus
+FORMAT FORMATTED
+OUTPUT ..\exported\slab_moments_Fsus.txt
+
+; ── Envelope (max/min over all combinations) ─────────────────
+RESULTS MX MY MXY
+COMBINATIONS ENVELOPE
+FORMAT FORMATTED
+OUTPUT ..\exported\slab_moments_ENVELOPE.txt
+
+; ── Principal moments + angle ─────────────────────────────────
+RESULTS PMX PMN SMX ANG
+COMBINATIONS Fd_max
+FORMAT FORMATTED
+OUTPUT ..\exported\slab_principal_moments.txt
+
+; ── Required reinforcement areas (cm²/m) ─────────────────────
+RESULTS ASX ASY
+COMBINATIONS Fd_max
+FORMAT FORMATTED
+OUTPUT ..\exported\slab_As_required.txt
+
+; ── Shear forces ─────────────────────────────────────────────
+RESULTS QX QY
+COMBINATIONS Fd_max
+FORMAT FORMATTED
+OUTPUT ..\exported\slab_shear.txt
+
+; ── Membrane forces ──────────────────────────────────────────
+RESULTS FX FY FXY
+COMBINATIONS Fd_max
+FORMAT FORMATTED
+OUTPUT ..\exported\slab_membrane_forces.txt

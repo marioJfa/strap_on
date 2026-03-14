@@ -1,0 +1,54 @@
+; ─────────────────────────────────────────────────────────────────────────────
+; STRAP BATCH SCRIPT 04 — Full Building (mario.ZIP / 14-story model)
+; Phase 4 & 5: Seismic analysis + base reactions
+; Run on the full building model only (NOT mario0)
+; ─────────────────────────────────────────────────────────────────────────────
+
+; ── Story masses & weights ────────────────────────────────────
+SELECT NODE ALL
+RESULTS D1 D2 D3
+COMBINATIONS EQ_X
+FORMAT FORMATTED
+OUTPUT ..\exported\building_deflections_EQX.txt
+
+RESULTS D1 D2 D3
+COMBINATIONS EQ_Y
+FORMAT FORMATTED
+OUTPUT ..\exported\building_deflections_EQY.txt
+
+; ── Base reactions (Level 0 supports) — all seismic combos ───
+SELECT REST ALL
+
+RESULTS FX FY FZ MX MY MZ
+COMBINATIONS EQ_X
+FORMAT FORMATTED
+OUTPUT ..\exported\base_reactions_EQX.txt
+
+RESULTS FX FY FZ MX MY MZ
+COMBINATIONS EQ_Y
+FORMAT FORMATTED
+OUTPUT ..\exported\base_reactions_EQY.txt
+
+RESULTS FX FY FZ MX MY MZ
+COMBINATIONS ENVELOPE
+FORMAT FORMATTED
+OUTPUT ..\exported\base_reactions_ENVELOPE.txt
+
+; ── Column & wall forces for design ──────────────────────────
+SELECT BEAM ALL
+RESULTS M2 M3 V2 V3 AXIAL
+COMBINATIONS ENVELOPE
+FORMAT FORMATTED
+OUTPUT ..\exported\column_wall_forces_ENVELOPE.txt
+
+; ── Inter-story drift — horizontal displacements ─────────────
+SELECT NODE ALL
+RESULTS D1 D2
+COMBINATIONS EQ_X
+FORMAT FORMATTED
+OUTPUT ..\exported\story_drift_EQX.txt
+
+RESULTS D1 D2
+COMBINATIONS EQ_Y
+FORMAT FORMATTED
+OUTPUT ..\exported\story_drift_EQY.txt
