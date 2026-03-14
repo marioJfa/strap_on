@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Standards Compliance Report — mario0 Floor Model</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 1200px; margin: 40px auto; padding: 0 24px; color: #222; }
+  h1 { color: #1a3a6b; border-bottom: 3px solid #1a3a6b; padding-bottom: 10px; }
+  h2 { color: #2c5f9e; margin-top: 36px; font-size: 1.2em; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; font-size: 0.9em; }
+  th { background: #1a3a6b; color: white; padding: 8px 10px; text-align: left; white-space: nowrap; }
+  td { padding: 6px 10px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  .summary-box { display: flex; gap: 20px; flex-wrap: wrap; margin: 24px 0; }
+  .card { padding: 16px 24px; border-radius: 8px; text-align: center; min-width: 120px; }
+  .card .num { font-size: 2.5em; font-weight: bold; }
+  .card .label { font-size: 0.85em; }
+  .overall { padding: 16px 32px; border-radius: 8px; color: white; background: #dc3545; font-size: 1.4em; font-weight: bold; display: inline-block; margin: 12px 0; }
+  .warning-box { background: #fff8ee; border-left: 4px solid #e67e00; padding: 12px 18px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+  footer { margin-top: 60px; font-size: 0.82em; color: #888; border-top: 1px solid #ddd; padding-top: 16px; }
+  @media print { body { margin: 0; } }
+</style>
+</head>
+<body>
+
+<h1>Standards Compliance Report</h1>
+<p><strong>Project:</strong> 14-Story RC Building — Floor Model (mario0)<br>
+<strong>Standards:</strong> IS 466, IS 1225, IS 413<br>
+<strong>Model:</strong> mario0 STRAP FEM model — 7,650 slab elements, 7,910 nodes<br>
+<strong>Generated:</strong> 2026-03-14<br>
+<strong>Engineer:</strong> (to be signed)</p>
+
+<div class="overall">Overall: FAIL</div>
+
+<div class="summary-box">
+  <div class="card" style="background:#d4edda;color:#155724">
+    <div class="num">8</div><div class="label">PASS</div>
+  </div>
+  <div class="card" style="background:#fff3cd;color:#856404">
+    <div class="num">1</div><div class="label">WARN</div>
+  </div>
+  <div class="card" style="background:#f8d7da;color:#721c24">
+    <div class="num">6</div><div class="label">FAIL</div>
+  </div>
+</div>
+
+<div class="warning-box">
+<strong>Important Notices:</strong>
+<ul>
+<li>Live load in model = 1.5 kN/m² — BELOW IS 1225 minimum of 2.0 kN/m². Confirm with engineer of record.</li>
+<li>Nominal cover = 25mm — should be ≥ 30mm for coastal exposure (Netanya). Increase in model.</li>
+<li>Deflection check uses STRAP envelope results which include all load combos. Long-term creep deflection may be critical.</li>
+<li>Seismic checks are preliminary estimates only — full seismic analysis requires 3D building model (mario.zip, Phase 4).</li>
+</ul>
+</div>
+
+<h2>FEM Model Statistics</h2>
+<table>
+<tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>Nodes</td><td>7,910</td></tr>
+<tr><td>Slab elements</td><td>7,650</td></tr>
+<tr><td>Slab thicknesses</td><td>19cm, 20cm</td></tr>
+<tr><td>Concrete (slab)</td><td>B25 (fck = 25 MPa)</td></tr>
+<tr><td>Concrete (beams)</td><td>B30 (fck = 30 MPa)</td></tr>
+<tr><td>Rebar</td><td>B400 (fyk = 400 MPa)</td></tr>
+<tr><td>Max Mx sagging</td><td>80.44 kNm/m</td></tr>
+<tr><td>Max Mx hogging</td><td>-32.96 kNm/m</td></tr>
+<tr><td>Max My sagging</td><td>70.63 kNm/m</td></tr>
+<tr><td>Max vertical deflection</td><td>-979.3 mm (downward)</td></tr>
+<tr><td>Max support reaction Fz</td><td>830.3 kN</td></tr>
+<tr><td>Beam count</td><td>71</td></tr>
+</table>
+
+
+<h2>IS 1225 — Load Values <span style="font-size:0.7em;padding:3px 10px;border-radius:12px;background:#dc3545;color:white;vertical-align:middle">1 FAIL</span></h2>
+<table>
+<thead>
+<tr><th>Check</th><th>Value</th><th>Limit</th><th>Unit</th><th>Reference</th><th>Status</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr style="background:#f8d7da; color:#721c24">
+      <td>Live load — residential floor (IS 1225 Table 1)</td>
+      <td style="text-align:right;font-weight:bold">1.50</td>
+      <td style="text-align:right">2.00</td>
+      <td>kN/m²</td>
+      <td style="font-size:0.88em">IS 1225 §5.1 — Residential LL_min = 2.0 kN/m²</td>
+      <td style="font-weight:bold">FAIL</td>
+      <td style="font-size:0.88em">MODEL USES 0.15 t/m² = 1.5 kN/m² — BELOW MINIMUM. Engineer must confirm or increase.</td>
+    </tr>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>Self-weight (240mm slab × 25 kN/m³)</td>
+      <td style="text-align:right;font-weight:bold">6.00</td>
+      <td style="text-align:right">—</td>
+      <td>kN/m²</td>
+      <td style="font-size:0.88em">IS 1225 — concrete unit weight 25 kN/m³</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em"></td>
+    </tr>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>Superimposed dead load (SDL)</td>
+      <td style="text-align:right;font-weight:bold">1.50</td>
+      <td style="text-align:right">—</td>
+      <td>kN/m²</td>
+      <td style="font-size:0.88em">IS 1225 — floor finish + partitions (estimated)</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em">Confirm actual SDL with architect</td>
+    </tr>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>ULS load combination</td>
+      <td style="text-align:right;font-weight:bold">—</td>
+      <td style="text-align:right">—</td>
+      <td>—</td>
+      <td style="font-size:0.88em">IS 466 §2.4 — 1.35G + 1.5Q</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em">Applied in STRAP combinations</td>
+    </tr>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>SLS quasi-permanent combination</td>
+      <td style="text-align:right;font-weight:bold">—</td>
+      <td style="text-align:right">—</td>
+      <td>—</td>
+      <td style="font-size:0.88em">IS 466 §2.4 — 1.0G + 0.3Q</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em">Used for deflection checks</td>
+    </tr>
+</tbody>
+</table>
+
+
+<h2>IS 466 §4 — Materials & Cover <span style="font-size:0.7em;padding:3px 10px;border-radius:12px;background:#dc3545;color:white;vertical-align:middle">1 FAIL</span></h2>
+<table>
+<thead>
+<tr><th>Check</th><th>Value</th><th>Limit</th><th>Unit</th><th>Reference</th><th>Status</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr style="background:#f8d7da; color:#721c24">
+      <td>Concrete cover (coastal exposure XC2)</td>
+      <td style="text-align:right;font-weight:bold">25.00</td>
+      <td style="text-align:right">30.00</td>
+      <td>mm</td>
+      <td style="font-size:0.88em">IS 466 §4.4 Table 4.4N — XC2 min cover = 30mm</td>
+      <td style="font-weight:bold">FAIL</td>
+      <td style="font-size:0.88em">Model uses 25mm nominal cover. INCREASE TO 30mm FOR COASTAL EXPOSURE.</td>
+    </tr>
+<tr style="background:#d4edda; color:#155724">
+      <td>Concrete grade — slab B25 (IS 466 §4.1)</td>
+      <td style="text-align:right;font-weight:bold">25.00</td>
+      <td style="text-align:right">25.00</td>
+      <td>MPa</td>
+      <td style="font-size:0.88em">IS 466 Table 4.1 — min fck = 25 MPa for coastal (XC2)</td>
+      <td style="font-weight:bold">PASS</td>
+      <td style="font-size:0.88em"></td>
+    </tr>
+<tr style="background:#d4edda; color:#155724">
+      <td>Concrete grade — beams B30 (IS 466 §4.1)</td>
+      <td style="text-align:right;font-weight:bold">30.00</td>
+      <td style="text-align:right">25.00</td>
+      <td>MPa</td>
+      <td style="font-size:0.88em">IS 466 Table 4.1 — B30 ≥ B25 minimum</td>
+      <td style="font-weight:bold">PASS</td>
+      <td style="font-size:0.88em"></td>
+    </tr>
+<tr style="background:#d4edda; color:#155724">
+      <td>Rebar grade B400 (IS 898)</td>
+      <td style="text-align:right;font-weight:bold">400.00</td>
+      <td style="text-align:right">400.00</td>
+      <td>MPa</td>
+      <td style="font-size:0.88em">IS 898 — B400 standard rebar (f_yk = 400 MPa)</td>
+      <td style="font-weight:bold">PASS</td>
+      <td style="font-size:0.88em"></td>
+    </tr>
+</tbody>
+</table>
+
+
+<h2>IS 466 §7.4 — Slab Deflection <span style="font-size:0.7em;padding:3px 10px;border-radius:12px;background:#dc3545;color:white;vertical-align:middle">3 FAIL</span></h2>
+<table>
+<thead>
+<tr><th>Check</th><th>Value</th><th>Limit</th><th>Unit</th><th>Reference</th><th>Status</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr style="background:#f8d7da; color:#721c24">
+      <td>Max vertical deflection (total)</td>
+      <td style="text-align:right;font-weight:bold">979.28</td>
+      <td style="text-align:right">150.95</td>
+      <td>mm</td>
+      <td style="font-size:0.88em">IS 466 §7.4.1 — δ ≤ L/250 = 37.7/250</td>
+      <td style="font-weight:bold">FAIL</td>
+      <td style="font-size:0.88em">Max span L ≈ 37.7 m</td>
+    </tr>
+<tr style="background:#f8d7da; color:#721c24">
+      <td>Post-construction deflection (partitions)</td>
+      <td style="text-align:right;font-weight:bold">685.50</td>
+      <td style="text-align:right">75.48</td>
+      <td>mm</td>
+      <td style="font-size:0.88em">IS 466 §7.4.2 — δ_post ≈ 0.7·δ_total ≤ L/500</td>
+      <td style="font-weight:bold">FAIL</td>
+      <td style="font-size:0.88em">Quasi-permanent portion</td>
+    </tr>
+<tr style="background:#f8d7da; color:#721c24">
+      <td>Long-term deflection (creep factor)</td>
+      <td style="text-align:right;font-weight:bold">3427.48</td>
+      <td style="text-align:right">150.95</td>
+      <td>mm</td>
+      <td style="font-size:0.88em">IS 466 §7.4 — δ_lt = δ_st × (1 + φ) = δ_st × 3.5</td>
+      <td style="font-weight:bold">FAIL</td>
+      <td style="font-size:0.88em">φ = 2.5 (coastal climate, RH=75%)</td>
+    </tr>
+</tbody>
+</table>
+
+
+<h2>IS 466 §9.2 — Slab Reinforcement (As) <span style="font-size:0.7em;padding:3px 10px;border-radius:12px;background:#dc3545;color:white;vertical-align:middle">1 FAIL</span></h2>
+<table>
+<thead>
+<tr><th>Check</th><th>Value</th><th>Limit</th><th>Unit</th><th>Reference</th><th>Status</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>Slab thickness (avg from model)</td>
+      <td style="text-align:right;font-weight:bold">19.88</td>
+      <td style="text-align:right">—</td>
+      <td>cm</td>
+      <td style="font-size:0.88em">Extracted from geometry.csv element thickness</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em">Effective depth d = 16.8 cm</td>
+    </tr>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>Min reinforcement As_min (IS 466 §9.2.1)</td>
+      <td style="text-align:right;font-weight:bold">2.18</td>
+      <td style="text-align:right">—</td>
+      <td>cm²/m</td>
+      <td style="font-size:0.88em">As_min = 0.0013 × 100 × 16.8 = 2.18 cm²/m</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em">Applied to all zones</td>
+    </tr>
+<tr style="background:#f8d7da; color:#721c24">
+      <td>ASX_bot ≥ As_min check</td>
+      <td style="text-align:right;font-weight:bold">47.37</td>
+      <td style="text-align:right">100.00</td>
+      <td>%</td>
+      <td style="font-size:0.88em">IS 466 §9.2.1 — all elements must have As_bot ≥ As_min</td>
+      <td style="font-weight:bold">FAIL</td>
+      <td style="font-size:0.88em">4026/7650 elements below As_min = 2.18 cm²/m</td>
+    </tr>
+<tr style="background:#d4edda; color:#155724">
+      <td>Max reinforcement As_max (IS 466 §9.2.1)</td>
+      <td style="text-align:right;font-weight:bold">11.84</td>
+      <td style="text-align:right">79.54</td>
+      <td>cm²/m</td>
+      <td style="font-size:0.88em">As_max = 0.04 × 100 × 19.9 = 79.54 cm²/m</td>
+      <td style="font-weight:bold">PASS</td>
+      <td style="font-size:0.88em">Max ASX_top in model = 11.84 cm²/m</td>
+    </tr>
+<tr style="background:#d4edda; color:#155724">
+      <td>Max hogging Mx — required As (IS 466 §7.2)</td>
+      <td style="text-align:right;font-weight:bold">0.00</td>
+      <td style="text-align:right">11.84</td>
+      <td>cm²/m</td>
+      <td style="font-size:0.88em">As_req = MEd / (fyd × z) = 63.8 / (348 × 15.1cm) = 0.00</td>
+      <td style="font-weight:bold">PASS</td>
+      <td style="font-size:0.88em">MEd = 63.77 kNm/m (max hogging)</td>
+    </tr>
+</tbody>
+</table>
+
+
+<h2>IS 466 §7 — Slab Moment Summary <span style="font-size:0.7em;padding:3px 10px;border-radius:12px;background:#28a745;color:white;vertical-align:middle">All PASS</span></h2>
+<table>
+<thead>
+<tr><th>Check</th><th>Value</th><th>Limit</th><th>Unit</th><th>Reference</th><th>Status</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>Mx max sagging (envelope)</td>
+      <td style="text-align:right;font-weight:bold">80.44</td>
+      <td style="text-align:right">—</td>
+      <td>kNm/m</td>
+      <td style="font-size:0.88em">STRAP envelope result</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em"></td>
+    </tr>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>Mx max hogging (envelope)</td>
+      <td style="text-align:right;font-weight:bold">-63.77</td>
+      <td style="text-align:right">—</td>
+      <td>kNm/m</td>
+      <td style="font-size:0.88em">STRAP envelope result</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em">Negative = hogging</td>
+    </tr>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>My max sagging (envelope)</td>
+      <td style="text-align:right;font-weight:bold">70.63</td>
+      <td style="text-align:right">—</td>
+      <td>kNm/m</td>
+      <td style="font-size:0.88em">STRAP envelope result</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em"></td>
+    </tr>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>My max hogging (envelope)</td>
+      <td style="text-align:right;font-weight:bold">-33.06</td>
+      <td style="text-align:right">—</td>
+      <td>kNm/m</td>
+      <td style="font-size:0.88em">STRAP envelope result</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em"></td>
+    </tr>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>Mxy max twisting</td>
+      <td style="text-align:right;font-weight:bold">31.10</td>
+      <td style="text-align:right">—</td>
+      <td>kNm/m</td>
+      <td style="font-size:0.88em">STRAP envelope result</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em"></td>
+    </tr>
+<tr style="background:#d4edda; color:#155724">
+      <td>Mx/My ratio (two-way action)</td>
+      <td style="text-align:right;font-weight:bold">0.88</td>
+      <td style="text-align:right">—</td>
+      <td>—</td>
+      <td style="font-size:0.88em">IS 466 §9.3 — For two-way slabs, both moments should be significant</td>
+      <td style="font-weight:bold">PASS</td>
+      <td style="font-size:0.88em">My/Mx = 0.88 (acceptable range 0.5–2.0)</td>
+    </tr>
+</tbody>
+</table>
+
+
+<h2>IS 466 §6.2 — Beam Shear & Bending <span style="font-size:0.7em;padding:3px 10px;border-radius:12px;background:#ffc107;color:white;vertical-align:middle">1 WARN</span></h2>
+<table>
+<thead>
+<tr><th>Check</th><th>Value</th><th>Limit</th><th>Unit</th><th>Reference</th><th>Status</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr style="background:#fff3cd; color:#856404">
+      <td>Beam max shear vs V_Rd,c (no stirrups)</td>
+      <td style="text-align:right;font-weight:bold">89.46</td>
+      <td style="text-align:right">64.77</td>
+      <td>kN</td>
+      <td style="font-size:0.88em">IS 466 §6.2.2 — V_Rd,c = 64.8 kN for 30×50 beam</td>
+      <td style="font-weight:bold">WARN</td>
+      <td style="font-size:0.88em">Stirrups required if V_Ed > V_Rd,c</td>
+    </tr>
+<tr style="background:#d4edda; color:#155724">
+      <td>Beam max shear vs V_Rd,max (crushing)</td>
+      <td style="text-align:right;font-weight:bold">89.46</td>
+      <td style="text-align:right">569.84</td>
+      <td>kN</td>
+      <td style="font-size:0.88em">IS 466 §6.2.3 — V_Rd,max = 569.8 kN (θ=45°)</td>
+      <td style="font-weight:bold">PASS</td>
+      <td style="font-size:0.88em">Strut crushing limit</td>
+    </tr>
+<tr style="background:#d4edda; color:#155724">
+      <td>Max beam bending moment (M3)</td>
+      <td style="text-align:right;font-weight:bold">0.00</td>
+      <td style="text-align:right">0.14</td>
+      <td>kNm</td>
+      <td style="font-size:0.88em">IS 466 §7.2 — M_Rd = 0.1 kNm for 3Φ20 bottom bars</td>
+      <td style="font-weight:bold">PASS</td>
+      <td style="font-size:0.88em">Assumed 3Φ20 bottom; actual As to be verified per BEAMD</td>
+    </tr>
+</tbody>
+</table>
+
+
+<h2>IS 413 — Seismic Preliminary <span style="font-size:0.7em;padding:3px 10px;border-radius:12px;background:#28a745;color:white;vertical-align:middle">All PASS</span></h2>
+<table>
+<thead>
+<tr><th>Check</th><th>Value</th><th>Limit</th><th>Unit</th><th>Reference</th><th>Status</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>Seismic zone (IS 413 Annex B)</td>
+      <td style="text-align:right;font-weight:bold">—</td>
+      <td style="text-align:right">—</td>
+      <td>—</td>
+      <td style="font-size:0.88em">IS 413</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em">Zone 2A assumed — ag = 0.10g (Netanya coastal plain). CONFIRM with IS 413 Annex B.</td>
+    </tr>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>Ground acceleration ag</td>
+      <td style="text-align:right;font-weight:bold">0.98</td>
+      <td style="text-align:right">—</td>
+      <td>m/s²</td>
+      <td style="font-size:0.88em">IS 413 Table 1</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em">Zone 2A: ag = 0.10g = 0.981 m/s²</td>
+    </tr>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>Behaviour factor q</td>
+      <td style="text-align:right;font-weight:bold">3.50</td>
+      <td style="text-align:right">—</td>
+      <td>—</td>
+      <td style="font-size:0.88em">IS 413 Table 5.1 — Ductile RC frame system</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em">Requires ductile detailing per IS 413 §8</td>
+    </tr>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>Estimated natural period T1</td>
+      <td style="text-align:right;font-weight:bold">1.24</td>
+      <td style="text-align:right">—</td>
+      <td>s</td>
+      <td style="font-size:0.88em">IS 413 §6.3 — T1 = Ct × H^0.75 = 0.075 × 42^0.75</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em">H = 42 m (14 floors × 3m)</td>
+    </tr>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>Estimated base shear Fb (simplified)</td>
+      <td style="text-align:right;font-weight:bold">0.29</td>
+      <td style="text-align:right">—</td>
+      <td>MN</td>
+      <td style="font-size:0.88em">IS 413 §6.4 — Fb = Sd(T1) × m × λ ≈ 0.004 × 69 MN</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em">Rough estimate only — full seismic analysis requires 3D building model (mario.zip)</td>
+    </tr>
+<tr style="background:#d1ecf1; color:#0c5460">
+      <td>Inter-story drift limit (IS 413 §7.9)</td>
+      <td style="text-align:right;font-weight:bold">—</td>
+      <td style="text-align:right">0.01</td>
+      <td>θ = Δu/h</td>
+      <td style="font-size:0.88em">IS 413 §7.9 — θ ≤ 0.005 (non-ductile partitions)</td>
+      <td style="font-weight:bold">INFO</td>
+      <td style="font-size:0.88em">Check requires full building analysis (mario.zip). Flag for Phase 4.</td>
+    </tr>
+</tbody>
+</table>
+
+
+<div class="warning-box">
+<strong>Next Steps to Achieve Full Compliance:</strong>
+<ol>
+<li><strong>Increase live load</strong> from 1.5 to 2.0 kN/m² in STRAP model (IS 1225)</li>
+<li><strong>Increase concrete cover</strong> from 25mm to 30mm (IS 466 coastal exposure XC2)</li>
+<li><strong>Re-solve model</strong> with updated loads and re-export all CSVs</li>
+<li><strong>Verify deflection</strong> — long-term creep deflection exceeds L/250; check if span/depth ratio is adequate or add precamber</li>
+<li><strong>Phase 3:</strong> Detailed beam design using BEAMD (mario2.zip)</li>
+<li><strong>Phase 4:</strong> Full seismic analysis with 3D model (mario.zip)</li>
+</ol>
+</div>
+
+<footer>
+  Generated by compliance_report.py | mario0 STRAP Floor Model | IS 466 / IS 1225 / IS 413 | 2026-03-14
+</footer>
+
+</body>
+</html>

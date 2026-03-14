@@ -2,98 +2,180 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>STRAP Batch Scripts — How to Use</title>
+<title>STRAP Batch Export — Usage Guide</title>
 <style>
-  body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 20px; color: #222; }
-  h1 { color: #1F4E79; border-bottom: 3px solid #1F4E79; padding-bottom: 10px; }
-  h2 { color: #2E75B6; margin-top: 30px; }
-  h3 { color: #1F4E79; }
-  code { background: #F4F4F4; padding: 2px 6px; border-radius: 3px; font-family: Consolas, monospace; font-size: 13px; }
-  pre { background: #1E1E1E; color: #D4D4D4; padding: 15px; border-radius: 5px; overflow-x: auto; font-size: 13px; }
-  .step { background: #E3F2FD; border-left: 5px solid #1565C0; padding: 12px 16px; margin: 15px 0; border-radius: 0 5px 5px 0; }
-  .warn { background: #FFF8E1; border-left: 5px solid #FF8F00; padding: 10px 14px; margin: 12px 0; }
-  .ok   { background: #E8F5E9; border-left: 5px solid #2E7D32; padding: 10px 14px; margin: 12px 0; }
-  table { border-collapse: collapse; width: 100%; margin: 15px 0; }
-  th { background: #1F4E79; color: white; padding: 8px 12px; text-align: left; }
-  td { border: 1px solid #ddd; padding: 7px 12px; }
-  tr:nth-child(even) { background: #F5F9FF; }
-  .file { color: #0D47A1; font-weight: bold; font-family: Consolas; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 960px; margin: 40px auto; padding: 0 24px; color: #222; }
+  h1 { color: #1a3a6b; border-bottom: 3px solid #1a3a6b; padding-bottom: 10px; }
+  h2 { color: #2c5f9e; margin-top: 36px; }
+  h3 { color: #444; }
+  code, pre { background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; font-family: 'Consolas', monospace; }
+  code { padding: 2px 6px; font-size: 0.92em; }
+  pre { padding: 14px 18px; overflow-x: auto; line-height: 1.55; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+  th { background: #1a3a6b; color: white; padding: 8px 12px; text-align: left; }
+  td { padding: 7px 12px; border-bottom: 1px solid #ddd; }
+  tr:nth-child(even) { background: #f9f9f9; }
+  .ok   { color: #2a7a2a; font-weight: bold; }
+  .warn { color: #b06000; font-weight: bold; }
+  .box  { background: #eef4ff; border-left: 4px solid #2c5f9e; padding: 12px 18px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+  .warn-box { background: #fff8ee; border-left: 4px solid #e67e00; padding: 12px 18px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+  ul li { margin: 6px 0; }
+  ol.steps { counter-reset: step; list-style: none; padding: 0; }
+  .step { counter-increment: step; display: flex; gap: 14px; margin: 12px 0; }
+  .step::before { content: counter(step); background: #1a3a6b; color: white; border-radius: 50%; width: 26px; height: 26px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.85em; }
+  footer { margin-top: 60px; font-size: 0.82em; color: #888; border-top: 1px solid #ddd; padding-top: 16px; }
 </style>
 </head>
 <body>
 
-<h1>STRAP Batch Export Scripts</h1>
-<p>14-Story RC Building | ATIR STRAP | Phase 1–5 Data Export</p>
+<h1>STRAP Batch Export — Usage Guide</h1>
+<p><strong>Project:</strong> 14-Story RC Building (mario0 floor model)<br>
+<strong>Environment:</strong> WSL (Ubuntu) + Windows ATIR STRAP Trial<br>
+<strong>Last updated:</strong> 2026-03-14</p>
 
-<h2>Files in this folder</h2>
+<div class="box">
+<strong>Quick Start (from WSL terminal):</strong><br>
+<code>cd /mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/strap_scripts/v2 &amp;&amp; python3 run_all.py</code><br>
+Then: <code>cd /mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize &amp;&amp; python3 generate_maps.py &amp;&amp; python3 generate_pdf.py</code>
+</div>
+
+<h2>Overview</h2>
+<p>This directory contains <code>stbatch.exe</code> run files and Python scripts to export FEM results
+from the STRAP floor model into structured CSV files, then visualize them as color maps and a PDF report.</p>
+
+<h2>File Structure</h2>
 <table>
-  <tr><th>File</th><th>Type</th><th>Purpose</th></tr>
-  <tr><td class="file">01_run_export.bat</td><td>Windows batch</td><td>Run all exports for floor model (mario0)</td></tr>
-  <tr><td class="file">02_run_full_building.bat</td><td>Windows batch</td><td>Export full 14-story building results</td></tr>
-  <tr><td class="file">01_export_slab_moments.inp</td><td>stbatch input</td><td>Slab moments, shear, As required</td></tr>
-  <tr><td class="file">02_export_beam_forces.inp</td><td>stbatch input</td><td>Beam forces and moments</td></tr>
-  <tr><td class="file">03_export_reactions_deflections.inp</td><td>stbatch input</td><td>Support reactions + node deflections</td></tr>
-  <tr><td class="file">04_export_full_building.inp</td><td>stbatch input</td><td>Seismic + base reactions (14-story)</td></tr>
-  <tr><td class="file">parse_strap_results.py</td><td>Python script</td><td>Parse exported TXT files → CSV + summary</td></tr>
+<tr><th>File / Folder</th><th>Purpose</th></tr>
+<tr><td><code>v2/run_all.py</code></td><td>Master Python script — runs all stbatch exports from WSL</td></tr>
+<tr><td><code>v2/run_slab_moments.dat</code></td><td>stbatch run file — slab moment envelope + required As</td></tr>
+<tr><td><code>v2/run_slab_byload.dat</code></td><td>stbatch run file — slab moments by combination</td></tr>
+<tr><td><code>v2/run_beam_forces.dat</code></td><td>stbatch run file — beam forces envelope + by combination</td></tr>
+<tr><td><code>v2/run_reactions.dat</code></td><td>stbatch run file — support reactions envelope + by combination</td></tr>
+<tr><td><code>v2/run_deflections.dat</code></td><td>stbatch run file — nodal deflections envelope + by combination</td></tr>
+<tr><td><code>v2/run_geometry.dat</code></td><td>stbatch run file — node coordinates + element connectivity</td></tr>
+<tr><td><code>v2/report_*.dat</code></td><td>stbatch report definition files (referenced by run files)</td></tr>
 </table>
 
-<h2>Step-by-Step Instructions</h2>
-
-<div class="step">
-  <h3>Step 1 — Make sure the model is solved</h3>
-  <p>Open STRAP, load <strong>mario0</strong> model, and run the analysis (Solve → All load cases).
-  The result files <code>RESLT001.DAT</code>, <code>ELRES001.DAT</code>, <code>DFRES001.DAT</code> must exist and be up to date.</p>
-</div>
-
-<div class="step">
-  <h3>Step 2 — Run the floor model export</h3>
-  <p>Double-click or right-click → Run as Administrator:</p>
-  <pre>D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\01_run_export.bat</pre>
-  <p>This calls <code>stbatch.exe</code> three times and writes results to:</p>
-  <pre>D:\Users\mario\Desktop\claude\Aya_Strap\work\exported\</pre>
-</div>
-
-<div class="step">
-  <h3>Step 3 — Parse the results</h3>
-  <p>After the .bat runs successfully, open a terminal and run:</p>
-  <pre>python3 D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\parse_strap_results.py</pre>
-  <p>This will print a summary and create CSV files in <code>work/phase1/</code>.</p>
-</div>
-
-<div class="step">
-  <h3>Step 4 — Full building (14-story)</h3>
-  <p>Extract <strong>mario.ZIP</strong> to a folder, update the <code>MODEL_DIR</code> in <code>02_run_full_building.bat</code>, then run it.</p>
-</div>
-
-<h2>What gets exported</h2>
+<h2>STRAP Model Location</h2>
 <table>
-  <tr><th>Output File</th><th>Contents</th><th>Used In</th></tr>
-  <tr><td>slab_moments_ENVELOPE.txt</td><td>Mx, My, Mxy for all slab elements — envelope</td><td>Phase 1.3 (moments)</td></tr>
-  <tr><td>slab_moments_Fd.txt</td><td>Mx, My, Mxy under Fd combination</td><td>Phase 1.3</td></tr>
-  <tr><td>slab_As_required.txt</td><td>ASx, ASy (cm²/m) from STRAP concrete module</td><td>Phase 1.4 (reinforcement)</td></tr>
-  <tr><td>slab_shear.txt</td><td>Qx, Qy shear forces in slab</td><td>Phase 1.4</td></tr>
-  <tr><td>beam_forces_ENVELOPE.txt</td><td>M2, M3, V2, V3 — all beams, all combos</td><td>Phase 2.2, Phase 3</td></tr>
-  <tr><td>reactions_ENVELOPE.txt</td><td>Fx, Fy, Fz, Mx, My, Mz at all supports</td><td>Phase 5.1</td></tr>
-  <tr><td>deflections_Fsus.txt</td><td>Node displacements under sustained load</td><td>Phase 1.2 (creep check)</td></tr>
-  <tr><td>deflections_ENVELOPE.txt</td><td>Max/min deflections all combos</td><td>Phase 1.2</td></tr>
-  <tr><td>base_reactions_EQX/Y.txt</td><td>Base shear + overturning (seismic)</td><td>Phase 4 + 5</td></tr>
-  <tr><td>story_drift_EQX/Y.txt</td><td>Story displacements for drift check</td><td>Phase 4.5</td></tr>
+<tr><th>Item</th><th>Windows Path</th><th>WSL Path</th></tr>
+<tr><td>STRAP executable</td><td><code>D:\strap_trial\stbatch.exe</code></td><td><code>/mnt/d/strap_trial/stbatch.exe</code></td></tr>
+<tr><td>Model directory</td><td><code>D:\Users\mario\Desktop\claude\Aya_Strap\1\mario0</code></td><td><code>/mnt/d/Users/mario/Desktop/claude/Aya_Strap/1/mario0</code></td></tr>
+<tr><td>Script directory</td><td><code>D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2</code></td><td><code>…/work/strap_scripts/v2</code></td></tr>
+<tr><td>Exported CSVs</td><td><code>D:\Users\mario\Desktop\claude\Aya_Strap\work\exported\</code></td><td><code>…/work/exported/</code></td></tr>
 </table>
 
-<h2>Troubleshooting</h2>
-<div class="warn">
-  <strong>stbatch.exe returns error:</strong> The model must be fully solved before export.
-  Open STRAP → Solve All → then run the batch.
+<h2>How stbatch.exe Works</h2>
+
+<h3>Run File Format</h3>
+<pre>MODEL 1 DIR D:\Users\mario\Desktop\claude\Aya_Strap\1\mario0
+REPORT D:\...\v2\report_slab_moments.dat  D:\...\exported\slab_moments.csv
+END</pre>
+
+<p>Key rules:</p>
+<ul>
+  <li><code>MODEL 1</code> = model number 1 in the directory (the <code>.STR</code> files)</li>
+  <li><code>DIR</code> must be the exact Windows path to the folder containing the model</li>
+  <li><code>REPORT</code> takes two arguments: report definition file, then output CSV path</li>
+  <li>stbatch.exe must be run from <code>D:\strap_trial\</code> as the working directory</li>
+</ul>
+
+<h3>Report File Format</h3>
+<pre>[REPORT]
+#SET UNITS LENGTH M
+#SET UNITS WEIGHT KN
+#IF ELEMENT
+SLAB_MOMENTS_ENVELOPE
+ELE_NO, MX_max, MY_max, MXY_max, MX_min, MY_min, ASX_top, ASY_top, ASX_bot, ASY_bot
+#LOOP ERESULT NEEDS MOMENT AREA
+#ELE_NO,#ERES_MX,#ERES_MY,#ERES_MXY,#ERES_MXA,#ERES_MYA,#ERES_ASX,#ERES_ASY,#ERES_ASX-,#ERES_ASY-
+#ENDLOOP
+#ENDIF
+[END REPORT]</pre>
+
+<h3>WSL Invocation (Python)</h3>
+<pre>import subprocess
+cmd = ["cmd.exe", "/c",
+       r"cd /d D:\strap_trial &amp;&amp; stbatch.exe " + run_file_windows_path]
+result = subprocess.run(cmd, capture_output=True, text=True, timeout=120)</pre>
+
+<div class="warn-box">
+<strong>Important:</strong> The model must be fully solved in STRAP before running batch exports.
+Lock files (<code>LOCK001.DAT</code>, <code>LOCK002.DAT</code>) must not be present in the model folder — they indicate STRAP is currently open with the model.
 </div>
-<div class="warn">
-  <strong>Empty output files:</strong> Combination names in the .inp files must match exactly what's in your COMB001.DAT.
-  Current names: <code>Fd</code>, <code>Fd_max</code>, <code>Fsus</code>, <code>Shirot</code>.
-  Check COMB001.DAT if names differ.
-</div>
-<div class="ok">
-  <strong>After successful export:</strong> Run <code>parse_strap_results.py</code> to get a summary table and
-  CSV files, then the Phase 1 Excel tables will be updated with real FEM values.
-</div>
+
+<h2>Exported CSV Files</h2>
+<table>
+<tr><th>CSV File</th><th>Contents</th><th>Size</th><th>Key Columns</th></tr>
+<tr><td><code>slab_moments.csv</code></td><td>Slab moment + As envelope</td><td>~7,650 elements</td><td>MX_max, MY_max, MXY_max, MX_min, MY_min, ASX_top, ASY_top, ASX_bot, ASY_bot</td></tr>
+<tr><td><code>slab_byload.csv</code></td><td>Slab moments by load combination</td><td>~30,600 rows</td><td>COMB_NO, MX, MY, MXY</td></tr>
+<tr><td><code>beam_forces.csv</code></td><td>Beam forces envelope</td><td>~637 rows</td><td>AX_max, V2_max, V3_max, MT_max, M2_max, M3_max</td></tr>
+<tr><td><code>reactions.csv</code></td><td>Support reactions envelope</td><td>~2,870 rows</td><td>FX_max, FY_max, FZ_max, MX_max, MY_max, MZ_max, FZ_min</td></tr>
+<tr><td><code>deflections.csv</code></td><td>Nodal deflections envelope</td><td>~39,550 rows</td><td>DX1_max, DX2_max, DX3_max (vertical)</td></tr>
+<tr><td><code>geometry.csv</code></td><td>Node XY coords + element connectivity</td><td>7,910 nodes, 7,650 elements</td><td>NODE_NO, X1, X2; ELE_NO, JA–JD, THICKNESS</td></tr>
+</table>
+
+<h2>Key Results (Real FEM Values)</h2>
+<table>
+<tr><th>Quantity</th><th>Value</th><th>Notes</th></tr>
+<tr><td>Mx sagging max</td><td class="ok">+80.44 kNm/m</td><td>Mid-span zones</td></tr>
+<tr><td>Mx hogging max</td><td class="warn">−63.77 kNm/m</td><td>Over columns/walls</td></tr>
+<tr><td>My sagging max</td><td class="ok">+73.21 kNm/m</td><td>Mid-span zones</td></tr>
+<tr><td>My hogging max</td><td class="warn">−58.93 kNm/m</td><td>Over supports</td></tr>
+<tr><td>As top X (max required)</td><td>~18 cm²/m</td><td>Over columns</td></tr>
+<tr><td>As bottom X (max required)</td><td>~12 cm²/m</td><td>Mid-span</td></tr>
+<tr><td>Max vertical deflection</td><td class="warn">−0.979 m (envelope)</td><td>Long-span zones</td></tr>
+<tr><td>Max support reaction Fz</td><td>830 kN</td><td>Wall/column supports</td></tr>
+</table>
+
+<h2>Visualization Pipeline</h2>
+
+<h3>Step 1: Generate Color Maps (PNG)</h3>
+<pre>cd /mnt/d/Users/mario/Desktop/claude/Aya_Strap/work/visualize
+python3 generate_maps.py</pre>
+<p>Outputs 13 PNG color maps to <code>work/visualize/maps/</code>:</p>
+<ul>
+  <li>Slab Mx / My hogging &amp; sagging (4 maps)</li>
+  <li>Mxy twisting moment (1 map)</li>
+  <li>Required As top/bottom X/Y (4 maps)</li>
+  <li>Vertical &amp; horizontal deflections (2 maps)</li>
+  <li>Support reactions Fz max/min (2 maps)</li>
+</ul>
+
+<h3>Step 2: Generate PDF Report</h3>
+<pre>python3 generate_pdf.py</pre>
+<p>Output: <code>work/visualize/STRAP_Results_Report.pdf</code> (A3 landscape, ~26 MB)<br>
+Contains: cover page, summary statistics tables, all 13 color maps (2 per page), engineer's notes.</p>
+
+<h2>Common stbatch Error Codes</h2>
+<table>
+<tr><th>Exit Code</th><th>Meaning</th><th>Fix</th></tr>
+<tr><td>0</td><td>Success</td><td>—</td></tr>
+<tr><td>1</td><td>Warnings only (output still written)</td><td>Check output size — usually OK</td></tr>
+<tr><td>5</td><td>Permission / access error</td><td>Delete LOCK*.DAT files in model folder, close STRAP</td></tr>
+<tr><td>66</td><td>FORTRAN end-of-file / wrong path</td><td>Verify MODEL DIR path, model number, and run from D:\strap_trial</td></tr>
+<tr><td>*ERR* in output</td><td>Script syntax error</td><td>Check report .dat file syntax</td></tr>
+</table>
+
+<h2>Re-running After Model Changes</h2>
+<ol class="steps">
+  <li class="step">Solve/re-solve the model in STRAP (run all load combinations)</li>
+  <li class="step">Close STRAP completely (removes LOCK files)</li>
+  <li class="step">Run: <code>python3 /mnt/d/.../work/strap_scripts/v2/run_all.py</code></li>
+  <li class="step">Run: <code>python3 generate_maps.py</code> → regenerates PNGs</li>
+  <li class="step">Run: <code>python3 generate_pdf.py</code> → regenerates PDF</li>
+</ol>
+
+<h2>Do NOT Modify</h2>
+<ul>
+  <li>Files in <code>work/exported/</code> — raw STRAP output, regenerate with run_all.py instead</li>
+  <li>The STRAP model files in <code>1/mario0/</code></li>
+  <li>stbatch.exe or any file in <code>D:\strap_trial\</code></li>
+</ul>
+
+<footer>
+  STRAP Batch Export Guide | 14-Story RC Building Project | Updated 2026-03-14
+</footer>
 
 </body>
 </html>

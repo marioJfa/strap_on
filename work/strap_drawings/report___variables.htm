@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+   <title>Report - variables</title>
+   <meta name="generator" content="Help &amp; Manual" />
+   <meta name="keywords" content="" />
+   <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+   <meta http-equiv="Content-Style-Type" content="text/css" />
+   <link type="text/css" href="default.css" rel="stylesheet" />
+
+<script type="text/javascript" src="helpman_topicinit.js"></script>
+</head>
+<body style="margin: 0px 0px 0px 0px; background: #FFFFFF;">
+
+
+<table width="100%" border="0" cellspacing="0" cellpadding="5" bgcolor="#649CCC">
+  <tr valign="middle">
+    <td align="left">
+      <p class="p_Heading1"><span class="f_Heading1">Report - variables</span></p>
+
+    </td>
+    <td align="right">
+     <span style="font-size: 9pt">
+     <a href="stbatch___general.htm"><img src="..\html\but_top1.gif" border=0 alt="Top"></a>&nbsp;
+     <a href="report___commands.htm"><img src="..\html\but_prv1.gif" border=0 alt="Previous"></a>&nbsp;
+     <a href="report_file___parameters.htm"><img src="..\html\but_nxt1.gif" border=0 alt="Next"></a>
+     </span>
+    </td>
+  </tr>
+</table>
+
+
+<!-- Placeholder for topic body. -->
+<table width="100%" border="0" cellspacing="0" cellpadding="5"><tr valign="top"><td align="left">
+<p>Up to 99 variables may be defined for use in other commands. &nbsp;Each variable is defined in the form of an equation; the program calculates the actual value before it is used. &nbsp;For example, variables can be used when an item has a different value for every cycle in a loop.</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p>Variable definitions may also be retrieved from the STRAP.INI file.</p>
+<p>&nbsp;</p>
+<p class="p_Heading3"><span class="f_Heading3">Define a variable:</span></p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="56" style="width:56px;"><p>format:</p>
+</td>
+<td valign="top" width="64" style="width:64px;"><p class="p_Normal2"><span class="f_Normal2">#DEFINE</span></p>
+</td>
+<td valign="top" width="29" style="width:29px;"><p class="p_Normal2"><span class="f_Normal2">| R |</span></p>
+</td>
+<td valign="top" width="23" style="width:23px;"><p class="p_Normal2"><span class="f_Normal2">n</span></p>
+</td>
+<td valign="top"><p class="p_Normal2"><span class="f_Normal2">| equation |</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="56" style="width:56px;"><p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+</td>
+<td valign="top" width="64" style="width:64px;"><p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+</td>
+<td valign="top" width="29" style="width:29px;"><p class="p_Normal2"><span class="f_Normal2">| I &nbsp;|</span></p>
+</td>
+<td valign="top" width="23" style="width:23px;"><p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+</td>
+<td valign="top"><p class="p_Normal2"><span class="f_Normal2">| &nbsp; &nbsp;INI &nbsp; &nbsp; &nbsp;| </span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="56" style="width:56px;"><p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+</td>
+<td valign="top" width="64" style="width:64px;"><p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+</td>
+<td valign="top" width="29" style="width:29px;"><p class="p_Normal2"><span class="f_Normal2">| S |</span></p>
+</td>
+<td valign="top" width="23" style="width:23px;"><p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+</td>
+<td valign="top"><p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+</td>
+</tr>
+</table>
+</div>
+<p>&nbsp;</p>
+<p>where:</p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="67" style="width:67px;"><p class="p_Normal2"><span class="f_Normal2">R</span></p>
+</td>
+<td valign="top" width="25" style="width:25px;"><p> :</p>
+</td>
+<td valign="top"><p>the variable is a ‘real’ value</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="67" style="width:67px;"><p class="p_Normal2"><span class="f_Normal2">I</span></p>
+</td>
+<td valign="top" width="25" style="width:25px;"><p> :</p>
+</td>
+<td valign="top"><p>the variable is an integer</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="67" style="width:67px;"><p class="p_Normal2"><span class="f_Normal2">S</span></p>
+</td>
+<td valign="top" width="25" style="width:25px;"><p> :</p>
+</td>
+<td valign="top"><p>the variable is a string (may be defined only in the STRAP.INI file)</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="67" style="width:67px;"><p class="p_Normal2"><span class="f_Normal2">n</span></p>
+</td>
+<td valign="top" width="25" style="width:25px;"><p>=</p>
+</td>
+<td valign="top"><p>the variable number (1 to 99)</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="67" style="width:67px;"><p class="p_Normal2"><span class="f_Normal2">equation</span></p>
+</td>
+<td valign="top" width="25" style="width:25px;"><p>=</p>
+</td>
+<td valign="top"><p>equation used by the program for calculating the value of the variable is defined in the report</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="67" style="width:67px;"><p class="p_Normal2"><span class="f_Normal2">INI</span></p>
+</td>
+<td valign="top" width="25" style="width:25px;"><p>=</p>
+</td>
+<td valign="top"><p>equation is retrieved from the STRAP.INI file</p>
+</td>
+</tr>
+</table>
+</div>
+<p>&nbsp;</p>
+<p>Equations may include:</p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>parameters</td></tr></table></div><div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>arithmetic functions: &nbsp; &nbsp; &nbsp; &nbsp; <span class="f_Normal2">+ &nbsp;- * / </span></td></tr></table></div><div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>math functions: &nbsp; &nbsp; &nbsp; &nbsp;<span class="f_Normal2">ATAN &nbsp; ACOS &nbsp;ASIN &nbsp;LN &nbsp; TAN &nbsp; COS &nbsp; SIN &nbsp; ABS</span></td></tr></table></div><div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>a numerical value</td></tr></table></div><div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>a variable</td></tr></table></div><p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p>A blank space must be entered before and after any of the arithmetic functions.</p>
+<p>&nbsp;</p>
+<p>Example:</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p><span style="width:48px">&nbsp;</span><span class="f_Normal2">#DEFINE &nbsp;R &nbsp;2 &nbsp; #BRES_M3 &nbsp; * &nbsp;#BEAM_C11 &nbsp; * &nbsp; 2.1</span></p>
+<p>&nbsp;</p>
+<p>Initial values may be assigned to variables in the STRAP.INI file, under the header [STBATCH], with the format:</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p><span style="width:48px">&nbsp;</span><span class="f_Normal2">VARn=value</span>  </p>
+<p>&nbsp;</p>
+<p>Equations cannot be stored in the file.</p>
+<p>&nbsp;</p>
+<p class="p_Heading3"><span class="f_Heading3">Use a variable:</span></p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p>Insert one of the following in the report line:</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p class="p_Normal2"><span style="width:48px">&nbsp;</span><span class="f_Normal2">#VAR_Rn</span></p>
+<p class="p_Normal2"><span style="width:48px">&nbsp;</span><span class="f_Normal2">#VAR_In</span></p>
+<p>&nbsp;</p>
+<p>Example:</p>
+<p>&nbsp;</p>
+<p>Generate a table of beams, where each row is numbered sequentially, starting with 1:</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p class="p_Normal2"><span style="width:48px">&nbsp;</span><span class="f_Normal2">#DEFINE &nbsp; I &nbsp; 1 &nbsp; 0</span></p>
+<p class="p_Normal2"><span style="width:48px">&nbsp;</span> &nbsp; &nbsp; &nbsp; &nbsp;<span class="f_Normal2">.</span></p>
+<p class="p_Normal2"><span style="width:48px">&nbsp;</span><span class="f_Normal2">#LOOP BEAMS</span></p>
+<p class="p_Normal2"><span style="width:48px">&nbsp;</span> &nbsp; &nbsp; &nbsp; &nbsp;<span class="f_Normal2">#DEFINE &nbsp; I &nbsp; 1 &nbsp; #VAR_I1 &nbsp; + &nbsp; 1</span></p>
+<p class="p_Normal2"><span style="width:48px">&nbsp;</span> &nbsp; &nbsp; &nbsp; &nbsp;<span class="f_Normal2">#VAR_I1 &nbsp; ...........</span></p>
+<p class="p_Normal2"><span style="width:48px">&nbsp;</span><span class="f_Normal2">#ENDLOOP</span></p>
+
+</td></tr></table>
+
+</body>
+</html>

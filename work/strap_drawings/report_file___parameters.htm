@@ -1,0 +1,798 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+   <title>Report - parameters</title>
+   <meta name="generator" content="Help &amp; Manual" />
+   <meta name="keywords" content="" />
+   <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+   <meta http-equiv="Content-Style-Type" content="text/css" />
+   <link type="text/css" href="default.css" rel="stylesheet" />
+
+<script type="text/javascript" src="helpman_topicinit.js"></script>
+</head>
+<body style="margin: 0px 0px 0px 0px; background: #FFFFFF;">
+
+
+<table width="100%" border="0" cellspacing="0" cellpadding="5" bgcolor="#649CCC">
+  <tr valign="middle">
+    <td align="left">
+      <p class="p_Heading1"><span class="f_Heading1">Report - parameters</span></p>
+
+    </td>
+    <td align="right">
+     <span style="font-size: 9pt">
+     <a href="stbatch___general.htm"><img src="..\html\but_top1.gif" border=0 alt="Top"></a>&nbsp;
+     <a href="report___variables.htm"><img src="..\html\but_prv1.gif" border=0 alt="Previous"></a>&nbsp;
+     <a href="example.htm"><img src="..\html\but_nxt1.gif" border=0 alt="Next"></a>
+     </span>
+    </td>
+  </tr>
+</table>
+
+
+<!-- Placeholder for topic body. -->
+<table width="100%" border="0" cellspacing="0" cellpadding="5"><tr valign="top"><td align="left">
+<p>The following parameters may be used. Most parameters can only be used inside certain loops as will be indicated:</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">NODES</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">The node parameters are relevant for the following loops:</p>
+<p style="margin: 0px 0px 0px 13px;">NODES, RESTRAINTS, SPRINGS, DEFLECTIONS, REACTIONS, SPRING STRESSES</p>
+<p class="p_5pt" style="margin: 0px 0px 0px 13px;"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="225" style="width:225px;"><p><span style="text-decoration: underline;">Parameter</span></p>
+</td>
+<td valign="top"><p><span style="text-decoration: underline;">Displays:</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="225" style="width:225px;"><p class="p_Normal2"><span class="f_Normal2">#NODE_NO &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>node number</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="225" style="width:225px;"><p class="p_Normal2"><span class="f_Normal2">#NODE_X1, #NODE_X2, #NODE_X3</span></p>
+</td>
+<td valign="top"><p>3 node coordinates</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="225" style="width:225px;"><p class="p_Normal2"><span class="f_Normal2">#NODE_R1, ..... , #NODE_R6</span></p>
+</td>
+<td valign="top"><p>restraints in 6 directions - 0 if not restrained, 1 if restrained</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="225" style="width:225px;"><p class="p_Normal2"><span class="f_Normal2">#NODE_SYSTEM_NO &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>restraint system no. for the node or 0 if no system.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="225" style="width:225px;"><p class="p_Normal2"><span class="f_Normal2">#NODE_S1, ..... , #NODE_S6</span></p>
+</td>
+<td valign="top"><p>spring values in 6 directions</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span style="width:48px">&nbsp;</span> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">BEAMS</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">The beam parameters are relevant for following loops: </p>
+<p style="margin: 0px 0px 0px 13px;">BEAMS, BRESULT, SPDEFLEC, AXIAL</p>
+<p class="p_5pt" style="margin: 0px 0px 0px 13px;"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="184" style="width:184px;"><p><span style="text-decoration: underline;">Parameter</span></p>
+</td>
+<td valign="top"><p><span style="text-decoration: underline;">Displays:</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="184" style="width:184px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_NO &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>beam no.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="184" style="width:184px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_JA, #BEAM_JB</span></p>
+</td>
+<td valign="top"><p>beam end nodes</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="184" style="width:184px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_JC</span></p>
+</td>
+<td valign="top"><p>JC node of the beam or 0 if beta angle defines dir.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="184" style="width:184px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_BETA &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>Beta angle in degrees. Is defined even if direction is defined by JC</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="184" style="width:184px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_OFFSET_NO &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>beam offset no.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="184" style="width:184px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_RA, #BEAM_RJ, </span></p>
+</td>
+<td valign="top"><p>}</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="184" style="width:184px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_M2A, #BEAM_M3A,</span></p>
+</td>
+<td valign="top"><p>} &nbsp; &nbsp; &nbsp; &nbsp;the releases of the beam in each direction</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="184" style="width:184px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_M2B, #BEAM_M3B,</span></p>
+</td>
+<td valign="top"><p>} &nbsp; &nbsp; &nbsp; &nbsp;- 0 if not released</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="184" style="width:184px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_V2A, #BEAM_V3A,</span></p>
+</td>
+<td valign="top"><p>} &nbsp; &nbsp; &nbsp; &nbsp;- 1 if released in this direction</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="184" style="width:184px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_V2B, #BEAM_V3B </span></p>
+</td>
+<td valign="top"><p>}</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="184" style="width:184px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_PROPERTY_NO</span></p>
+</td>
+<td valign="top"><p>property no. for the beam</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="184" style="width:184px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_MATERIAL_NO</span></p>
+</td>
+<td valign="top"><p>material no. for the beam</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="184" style="width:184px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_LENGTH</span></p>
+</td>
+<td valign="top"><p>length of the beam</p>
+</td>
+</tr>
+</table>
+</div>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 18px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="293" style="width:293px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_O1A, #BEAM_O2A, #BEAM_O3A</span></p>
+</td>
+<td valign="top"><p>offsets in beam JA in local coordinates</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="293" style="width:293px;"><p class="p_Normal2"><span class="f_Normal2">#BEAM_O1B, #BEAM_O2B, #BEAM_O3B</span></p>
+</td>
+<td valign="top"><p>offsets in beam JB in local coordinates</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">SYSTEM</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">The offset parameters are relevant for following loops: SYSTEM</p>
+<p class="p_5pt" style="margin: 0px 0px 0px 13px;"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="219" style="width:219px;"><p><span style="text-decoration: underline;">Parameter &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p><span style="text-decoration: underline;">Displays:</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="219" style="width:219px;"><p class="p_Normal2"><span class="f_Normal2">#SYS_NO</span></p>
+</td>
+<td valign="top"><p>restraints system no.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="219" style="width:219px;"><p class="p_Normal2"><span class="f_Normal2">#SYS_JA, #SYS_JB, #SYS_JC &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>3 nodes defining the coordinate system.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="219" style="width:219px;"><p class="p_Normal2"><span class="f_Normal2">#SYS_U1, #SYS_U2, #SYS_U3</span></p>
+</td>
+<td valign="top"><p>unit vector in system X1 direction.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="219" style="width:219px;"><p class="p_Normal2"><span class="f_Normal2">#SYS_V1, #SYS_V2, #SYS_V3</span></p>
+</td>
+<td valign="top"><p>unit vector in system X2 direction.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="219" style="width:219px;"><p class="p_Normal2"><span class="f_Normal2">#SYS_W1, #SYS_W2, #SYS_W3</span></p>
+</td>
+<td valign="top"><p>unit vector in system X3 direction.</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">ELEMENTS</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">The element &nbsp;parameters are relevant for following loops: &nbsp;ELEMENTS and ERESULT</p>
+<p class="p_5pt" style="margin: 0px 0px 0px 13px;"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="266" style="width:266px;"><p><span style="text-decoration: underline;">Parameter</span></p>
+</td>
+<td valign="top"><p><span style="text-decoration: underline;">Displays:</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="266" style="width:266px;"><p class="p_Normal2"><span class="f_Normal2">#ELE_NO</span></p>
+</td>
+<td valign="top"><p>element number.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="266" style="width:266px;"><p class="p_Normal2"><span class="f_Normal2">#ELE_TYPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>3 if a triangle, 4 if a quad.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="266" style="width:266px;"><p class="p_Normal2"><span class="f_Normal2">#ELE_JA, #ELE_JB, #ELE_JC, #ELE_JD</span></p>
+</td>
+<td valign="top"><p>4 element nodes. JD=0 for a triangle</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="266" style="width:266px;"><p class="p_Normal2"><span class="f_Normal2">#ELE_THICKNESS &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>element thickness. (in model units)</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="266" style="width:266px;"><p class="p_Normal2"><span class="f_Normal2">#ELE_PROPERTY_NO</span></p>
+</td>
+<td valign="top"><p>property number for the element.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="266" style="width:266px;"><p class="p_Normal2"><span class="f_Normal2">#ELE_MATERIAL_NO &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>material no. for the element.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="266" style="width:266px;"><p class="p_Normal2"><span class="f_Normal2">#ELE_AREA &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>area of the element.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="266" style="width:266px;"><p class="p_Normal2"><span class="f_Normal2">#ELE_R1, #ELE_R2, #ELE_R3, #ELE_R4</span></p>
+</td>
+<td valign="top"><p>1if the edge is released, 0 otherwise</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">SOLIDS</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">The solids parameters are relevant for following loops: &nbsp;SOLID and SOLRES</p>
+<p class="p_5pt" style="margin: 0px 0px 0px 13px;"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="197" style="width:197px;"><p><span style="text-decoration: underline;">Parameter</span></p>
+</td>
+<td valign="top"><p><span style="text-decoration: underline;">Displays:</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="197" style="width:197px;"><p class="p_Normal2"><span class="f_Normal2">#SOLID_NO &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>solid no.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="197" style="width:197px;"><p class="p_Normal2"><span class="f_Normal2">#SOLID_JA, .... , #SOLID_JH</span></p>
+</td>
+<td valign="top"><p>solid 8 corner nodes.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="197" style="width:197px;"><p class="p_Normal2"><span class="f_Normal2">#SOLID_MATERIAL_NO</span></p>
+</td>
+<td valign="top"><p>material no. for the solid.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="197" style="width:197px;"><p class="p_Normal2"><span class="f_Normal2">#SOLID_NNODES</span></p>
+</td>
+<td valign="top"><p>no. of nodes in the solid.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="197" style="width:197px;"><p class="p_Normal2"><span class="f_Normal2">#SOLID_VOLUME &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>volume of the solid.</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">OFFSETS</span></td></tr></table></div><p style="margin: 0px 0px 0px 12px;">The offset parameters are relevant for following loops: &nbsp;OFFSET</p>
+<p class="p_5pt" style="margin: 0px 0px 0px 12px;"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 12px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="230" style="width:230px;"><p><span style="text-decoration: underline;">Parameter</span></p>
+</td>
+<td valign="top"><p><span style="text-decoration: underline;">Displays:</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="230" style="width:230px;"><p class="p_Normal2"><span class="f_Normal2">#OFF_NO</span></p>
+</td>
+<td valign="top"><p>offset no.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="230" style="width:230px;"><p class="p_Normal2"><span class="f_Normal2">#OFF_X1A, #OFF_X2A, #OFF_X3A,</span></p>
+</td>
+<td valign="top"><p>} </p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="230" style="width:230px;"><p class="p_Normal2"><span class="f_Normal2">#OFF_X1B, #OFF_X2B, #OFF_X3B</span></p>
+</td>
+<td valign="top"><p>} offset in 3 directions at both ends.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="230" style="width:230px;"><p class="p_Normal2"><span class="f_Normal2">#OFF_TYPE</span></p>
+</td>
+<td valign="top"><p>1 = offset is in local coordinates; &nbsp;2 = &nbsp;global.</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">MATERIALS</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">The material parameters are relevant for following loops: MATERIALS loop and in all loops were BEAMS or ELEMENTS can be used.</p>
+<p class="p_5pt" style="margin: 0px 0px 0px 13px;"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="258" style="width:258px;"><p><span style="text-decoration: underline;">Parameter</span></p>
+</td>
+<td valign="top"><p><span style="text-decoration: underline;">Displays:</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="258" style="width:258px;"><p class="p_Normal2"><span class="f_Normal2">#MAT_NO</span></p>
+</td>
+<td valign="top"><p>material no.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="258" style="width:258px;"><p class="p_Normal2"><span class="f_Normal2">#MAT_E , #MAT_PR, #MAT_DENSITY,</span></p>
+</td>
+<td valign="top"><p>}</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="258" style="width:258px;"><p class="p_Normal2"><span class="f_Normal2">#MAT_ALPHA, #MAT_G, #MAT_NAME </span></p>
+</td>
+<td valign="top"><p>} material properties.</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">PROPERTIES</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">The properties parameters are relevant for following loops: PROPERTY loop and in all loops were BEAMS can be used.</p>
+<p class="p_5pt" style="margin: 0px 0px 0px 13px;"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="102" style="width:102px;"><p><span class="f_Normal2">#PROP_DEF</span><span style="font-family: 'CG Times'; color: #7f0000;"> &nbsp;-</span></p>
+</td>
+<td valign="top" width="618" style="width:618px;"><p style="margin: 0px 0px 0px 13px;">the &nbsp;format defined in [SECTIONS] will be used for the current property. &nbsp;Refer to <a href="report_file_format.htm">Report file - format</a></p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt" style="margin: 0px 0px 0px 13px;"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p><span style="text-decoration: underline;">Parameter</span></p>
+</td>
+<td valign="top"><p><span style="text-decoration: underline;">Displays:</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_NO &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>property no.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_A , #PROP_I2,</span></p>
+</td>
+<td valign="top"><p>}</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_I3, #PROP_J ,</span></p>
+</td>
+<td valign="top"><p>} property values</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_SF2,#PROP_SF3</span></p>
+</td>
+<td valign="top"><p>}</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_TYPE &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>-1 = property from table,</p>
+<p>1= rectangle, 2 = pipe, 3 = tube, 4 = L, 5 = I, 6 = U, 7 = T, 8 = CIRCLE</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_MATERIAL_NO</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_SEC_TABLE_TYPE</span></p>
+</td>
+<td valign="top"><p>section type for section from table (1 I, 2 [, 3 RHS, 4 L, 5 T, 6 pipe, 7 2L, 8 2[, 9 I+[, 10 - combined section, 12 I unequal flanges) </p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_CWIDTH</span></p>
+</td>
+<td valign="top"><p>topping width for composite section</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_CHEIGHT &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>topping height.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_CDIST</span></p>
+</td>
+<td valign="top"><p>topping distance to section.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_CERATIO &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>ratio between E of concrete and E of steel.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_CMAT_NO</span></p>
+</td>
+<td valign="top"><p>material no. for topping.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_COMPOSITE</span></p>
+</td>
+<td valign="top"><p>0 = normal section; 1 = composite</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_TNAME_TABLE</span></p>
+</td>
+<td valign="top"><p>name of section type if from table.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_NAME_TABLE &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>name of the section if from table.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="185" style="width:185px;"><p class="p_Normal2"><span class="f_Normal2">#PROP_MAJOR &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>2 = &nbsp;M2 is about major axis; 3 = M3 about major axis.</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p class="p_5pt" style="margin: 0px 0px 0px 13px;">The following are the dimensions for computed I,[,L,T sections.</p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#PROP_TW, #PROP_H, #PROP_TF</span> (default - all flanges), </p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#PROP_TFD</span> (bottom flange), <span class="f_Normal2">#PROP_TFUR</span> (top flange - right), <span class="f_Normal2">#PROP_TFDR</span> (bot. flange - right), </p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#PROP_BF</span> (total length - top flange), <span class="f_Normal2">#PROP_BFUL</span> (length of top flange- left), </p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#PROP_BFUR</span> (length of top flange - right), <span class="f_Normal2">#PROP_BFD</span> (total length - bottom flange), </p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#PROP_BFDL</span> (length of bottom flange- left), <span class="f_Normal2">#PROP_BFDR</span> (length of bottom flange - right),</p>
+<p style="margin: 0px 0px 0px 13px;"><span style="color: #000000;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;">The following are dimensions for computed rectangle, tube, pipe, circle sections.</p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#PROP_B , #PROP_H, #PROP_T</span>.</p>
+<p style="margin: 0px 0px 0px 13px;"><span style="color: #000000;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;">The following are for sections from table. The dimensions ending with 2 are for the second section in combined sections.</p>
+<p class="p_Normal2" style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#PROP_H, #PROP_TW, #PROP_BF, #PROP_TF, #PROP_RAD, #PROP_DIS, #PROP_H2, #PROP_TW2, #PROP_BF2, #PROP_T1, #PROP_B1, #PROP_T2,#PROP_B2, #PROP_LIP</span></p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">COMBINATION</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">The combination parameters are relevant for following loops: &nbsp;COMBINATION</p>
+<p class="p_5pt" style="margin: 0px 0px 0px 13px;"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="200" style="width:200px;"><p><span style="text-decoration: underline;">Parameter</span></p>
+</td>
+<td valign="top"><p><span style="text-decoration: underline;">Displays:</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="200" style="width:200px;"><p><span class="f_Normal2">#COMB_NO &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>combination no.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="200" style="width:200px;"><p class="p_Normal2"><span class="f_Normal2">#COMB_L1, ....., #COMB_L16</span></p>
+</td>
+<td valign="top"><p>loads no. in the combination (1 to 16)</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="200" style="width:200px;"><p class="p_Normal2"><span class="f_Normal2">#COMB_F1, ....., #COMB_F16</span></p>
+</td>
+<td valign="top"><p>factors for each load case.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="200" style="width:200px;"><p class="p_Normal2"><span class="f_Normal2">#COMB_NAME &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>combination name.</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">LOADS</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">The loads parameters are relevant for following loops: LOAD</p>
+<p class="p_5pt" style="margin: 0px 0px 0px 13px;"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="103" style="width:103px;"><p><span style="text-decoration: underline;">Parameter</span></p>
+</td>
+<td valign="top"><p><span style="text-decoration: underline;">Displays:</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="103" style="width:103px;"><p><span style="font-family: 'CG Times'; color: #800000;">#LOAD_NO &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>load no. Can be used also in any BYLOAD loop and indicates the current load/combination no.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="103" style="width:103px;"><p><span style="font-family: 'CG Times'; color: #800000;">#LOAD_NAME</span></p>
+</td>
+<td valign="top"><p>can be used only in the LOAD loop.</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">DEFLECTIONS</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">The deflection parameters are relevant for following loops: DEFLECT</p>
+<p class="p_5pt" style="margin: 0px 0px 0px 13px;"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="144" style="width:144px;"><p><span style="text-decoration: underline;">Parameter</span></p>
+</td>
+<td valign="top"><p><span style="text-decoration: underline;">Displays:</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="144" style="width:144px;"><p class="p_Normal2"><span class="f_Normal2">#DEFL_X1-#DEFL_X6</span></p>
+</td>
+<td valign="top"><p>If outside the BYLOAD loop - indicates the maximal deflections. Inside the BYLOAD loop - the deflection for the current load case.</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">BEAM RESULTS</span></td></tr></table></div><p style="margin: 0px 0px 0px 12px;">The Beam result &nbsp;parameters are relevant for following loops: &nbsp;BRESULT </p>
+<p style="margin: 0px 0px 0px 12px;"><span style="color: #000000;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 12px;"><span class="f_Normal2">#BRES_AX, #BRES_V2, #BRES_V3, #BRES_MT, #BRES_M2, #BRES_M3</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>maximum results outside the BYLOAD loop, results at JA inside the BYLOAD loop.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<p class="p_Normal2" style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#BRES_AXB-#BRES_M3B</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>minimum results outside the <span class="f_Normal2">BYLOAD</span> loop, results at JB inside BYLOAD.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#BRES_P</span> (axial &nbsp;force),  <span class="f_Normal2">#BRES_PA</span> (axial stress),</p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#BRES_PO2, #BRES_PO3</span> (x2/x3 axial stresses multiplied by omega)</p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>can be used only if <span class="f_Normal2">NEEDS AXIAL</span> was defined in the loop command.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<p class="p_Normal2" style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#BRES_DX2, #BRES_DX3</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>x2/x3 span deflections - can be used only if <span class="f_Normal2">NEEDS DEFLECTION</span> was defined in the LOOP command.</td></tr></table></div><p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">REACTIONS</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">The Reaction parameters are relevant for following loops: REACTIONS </p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#REAC_X1, ..., #REAC_X6</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>maximum reactions outside the <span class="f_Normal2">BYLOAD</span> loop; reactions inside the loop.</td></tr></table></div><p class="p_Normal2" style="margin: 0px 0px 0px 12px;"><span class="f_Normal2">#REAC_X1NEG, ..., #REAC_X6NEG</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>Minimum reactions; can be used only outside the <span class="f_Normal2">BYLOAD</span> loop.</td></tr></table></div><p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">ELEMENT RESULTS</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">The Element result parameters are relevant for following loops: ERESULTS </p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_MX, #ERES_MY, #ERES_MXY</span> </p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>Maximum result outside the <span class="f_Normal2">BYLOAD</span> loop, results at center inside the loop.</td></tr></table></div><p style="margin: 0px 0px 0px 19px;"><span style="color: #000000;">&nbsp;</span></p>
+<p class="p_Normal2" style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_MXA, #ERES_MYA, #ERES_MXYA</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>Minimum result outside the <span class="f_Normal2">BYLOAD</span> loop, results at JA inside the loop.</td></tr></table></div><p style="margin: 0px 0px 0px 27px;">Inside the loop, use suffix B or C or D instead of A for nodes JB, JC, JD.</p>
+<p><span style="font-size: 5pt;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_FX, #ERES_FY, #ERES_FXY</span>  &nbsp; &nbsp; &nbsp; &nbsp;- &nbsp; &nbsp; &nbsp; &nbsp;FX,FY,FXY at centre</p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_FXA, #ERES_FYA, #ERES_FXYA</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>FX,FY,FXY at JA. Use suffix B or C or D instead of A for nodes JB, JC, JD.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_SX, #ERES_SY, #ERES_SXY &nbsp; &nbsp; &nbsp; &nbsp;</span>SX,SY,SXY at +Z face at center</p>
+<p class="p_Normal2" style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_SXA, #ERES_SYA, #ERES_SXYA</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>SX,SY,SXY at +Z face at JA. Use suffix B or C or D instead of A for nodes JB, JC, JD.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_SX-, #ERES_SY-, #ERES_SXY</span><span style="font-family: 'CG Times'; color: #800000;">- &nbsp; &nbsp; &nbsp; &nbsp;</span>SX,SY,SXY at -Z face at center</p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_SX-A, #ERES_SY-A, #ERES_XY-A</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>SX,SY,SXY at -Z face at JA. Use suffix B or C or D instead of A for nodes JB, JC, JD.</td></tr></table></div><p style="margin: 0px 0px 0px 26px;">(Note the syntax <span class="f_Normal2">#ERES_XY-A</span> to <span class="f_Normal2">#ERES_XY-D</span> for &nbsp;SXY- at A to D)</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_PMX, #ERES_PMN, #ERES_SMX, #ERES_ANG</span> &nbsp;- principal stresses and max. shear at +z face</p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_PMXA, #ERES_PMNA, #ERES_SMXA, #ERES_ANGA</span> </p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>principal stresses and max. shear at +Z face at JA. Use suffix B or C or D instead of A for nodes JB, JC, JD.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_PMX-, #ERES_PMN-, #ERES_SMX-, #ERES_ANG-</span> &nbsp;- principal stresses and max. shear at -z face</p>
+<p class="p_Normal2" style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_PX-A, #ERES_PN-A, #ERES_SM-A, #ERES_AN-A</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>principal stresses and max. shear at -Z face at JA. Use suffix B or C or D instead of A for nodes JB, JC, JD. &nbsp;(Note the syntax<span class="f_Normal2"> #ERES_PX-A</span>, <span class="f_Normal2">#ERES_PN-A</span><span style="font-family: 'CG Times'; color: #800000;">,</span> etc)</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_MX*, #ERES_MY* &nbsp; &nbsp; &nbsp; &nbsp;</span>- &nbsp; &nbsp; &nbsp; &nbsp;Wood &amp; Armer results at +Z at centre</p>
+<p class="p_Normal2" style="margin: 0px 0px 0px 14px;"><span class="f_Normal2">#ERES_MX*A, #ERES_MY*A</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>Wood &amp; Armer results at +Z face at JA. Use suffix B or C or D instead of A for nodes JB, JC, JD.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 12px;"><span class="f_Normal2">#ERES_MX*-, #ERES_MY*- &nbsp; &nbsp; &nbsp; &nbsp;</span>- &nbsp; &nbsp; &nbsp; &nbsp;Wood &amp; Armer results at -Z at centre</p>
+<p class="p_Normal2" style="margin: 0px 0px 0px 12px;"><span class="f_Normal2">#ERES_X*-A, &nbsp;#ERES_Y*-A</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>Wood &amp; Armer results at -Z face at JA. Use suffix B or C or D instead of A for nodes JB, JC, JD.</td></tr></table></div><p style="margin: 0px 0px 0px 25px;">(Note the syntax <span class="f_Normal2">#ERES_X*-A, #ERES_Y*-A,</span> etc)</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_QX, #ERES_QY &nbsp; &nbsp; &nbsp; &nbsp;</span>- &nbsp; &nbsp; &nbsp; &nbsp;shear forces at centre</p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_QXA, #ERES_QYA</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>shear forces at JA. Use suffix B or C or D instead of A for nodes JB, JC, JD.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 12px;"><span class="f_Normal2">#ERES_ASX, #ERES_ASY &nbsp; &nbsp; &nbsp; &nbsp;</span>  &nbsp; &nbsp; &nbsp; &nbsp;- &nbsp; &nbsp; &nbsp; &nbsp;Reinforcement area at +Z at centre</p>
+<p style="margin: 0px 0px 0px 12px;"><span class="f_Normal2">#ERES_AXA, #ERES_AYA</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>reinforcement at JA. Use suffix B or C or D instead of A for nodes JB, JC, JD.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_ASX-, #ERES_ASY</span><span style="font-family: 'CG Times'; color: #800000;">-</span> &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp;- &nbsp; &nbsp; &nbsp; &nbsp;Reinforcement area at -Z at centre</p>
+<p class="p_Normal2" style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#ERES_AX-A, #ERES_AY-A</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>reinforcement at JA. Use suffix B or C or D instead of A for nodes JB, JC, JD.</td></tr></table></div><p style="margin: 0px 0px 0px 27px;">(Note the syntax <span class="f_Normal2">#ERES_AX-A, #ERES_AY-A</span>)</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">SOLID RESULTS</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">The Solid result parameters are relevant for following loops: &nbsp;SRESULT</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p class="p_Normal2" style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#SRES_SX, #SRES_SY, #SRES_SZ, #SRES_SXY, #SRES_SYZ, #SRES_SZX</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>maximum results outside the BYLOAD loop, results at center inside the loop.</td></tr></table></div><p style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#SRES_SXA, #SRES_SYA, #SRES_SZA, #SRES_XYA, #SRES_YZA, #SRES_ZXA</span> </p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>can be used only outside the BYLOAD loop - minimum results.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">SPRING STRESSES</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">The Spring stress parameters are relevant for following loops: SPSTRESS</p>
+<p class="p_5pt" style="margin: 0px 0px 0px 13px;"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="227" style="width:227px;"><p class="p_Normal2"><span class="f_Normal2">#SPRES_X1-#SPRES_X6 &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>maximum results outside the BYLOAD loop; stresses inside the loop.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="227" style="width:227px;"><p class="p_Normal2"><span class="f_Normal2">#SPRES_X1NEG-#SPRES_X6NEG</span></p>
+</td>
+<td valign="top"><p>can be used only outside the BYLOAD loop - minimum stresses.</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">GENERAL PARAMETERS</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">These parameters can be used outside loops:</p>
+<p class="p_5pt" style="margin: 0px 0px 0px 13px;"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p><span style="text-decoration: underline;">Parameter</span></p>
+</td>
+<td valign="top"><p><span style="text-decoration: underline;">Displays:</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_HIBEAM &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>highest beam no. or element no. </p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_BEAM_NUMBER</span></p>
+</td>
+<td valign="top"><p>number of beams.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_HINODE</span></p>
+</td>
+<td valign="top"><p>highest node no.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_NODE_NUMBER &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>number of nodes</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_ELE_NUMBER</span></p>
+</td>
+<td valign="top"><p>number of elements</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_HISOLID  &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>highest solid element no.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_SOLID_NUMBER</span></p>
+</td>
+<td valign="top"><p>number of solid elements</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_HIPROPERTY </span></p>
+</td>
+<td valign="top"><p>highest property no.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_PROPERTY_NUMBER &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>number of properties</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_TYPE_OF_MODEL</span></p>
+</td>
+<td valign="top"><p>0 = space, 1 = truss, 2 = plane frame, 3 = grid.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_SYSTEMS_NUMBER</span></p>
+</td>
+<td valign="top"><p>number of restraint systems.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_SPRINGS_EXIST</span></p>
+</td>
+<td valign="top"><p>0 = no springs, 1 = springs defined</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_SLAVE_HI</span></p>
+</td>
+<td valign="top"><p>Number of rigid links</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_MATERIAL_NO &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>Highest material no.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_WUNITS</span></p>
+</td>
+<td valign="top"><p>weight units as defined in the SET command.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_LUNITS</span></p>
+</td>
+<td valign="top"><p>length units as defined in the SET command.</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="169" style="width:169px;"><p class="p_Normal2"><span class="f_Normal2">#_TITLE</span></p>
+</td>
+<td valign="top"><p>Model title</p>
+</td>
+</tr>
+</table>
+</div>
+<p style="text-indent: -189px; margin: 0px 0px 0px 189px;"><span style="width:19px">&nbsp;</span></p>
+
+</td></tr></table>
+
+</body>
+</html>

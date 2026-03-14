@@ -1,0 +1,229 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+   <title>Example</title>
+   <meta name="generator" content="Help &amp; Manual" />
+   <meta name="keywords" content="" />
+   <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+   <meta http-equiv="Content-Style-Type" content="text/css" />
+   <link type="text/css" href="default.css" rel="stylesheet" />
+
+<script type="text/javascript" src="helpman_topicinit.js"></script>
+</head>
+<body style="margin: 0px 0px 0px 0px; background: #FFFFFF;">
+
+
+<table width="100%" border="0" cellspacing="0" cellpadding="5" bgcolor="#649CCC">
+  <tr valign="middle">
+    <td align="left">
+      <p class="p_Heading1"><span class="f_Heading1">Example</span></p>
+
+    </td>
+    <td align="right">
+     <span style="font-size: 9pt">
+     <a href="stbatch___general.htm"><img src="..\html\but_top1.gif" border=0 alt="Top"></a>&nbsp;
+     <a href="report_file___parameters.htm"><img src="..\html\but_prv1.gif" border=0 alt="Previous"></a>&nbsp;
+     
+     </span>
+    </td>
+  </tr>
+</table>
+
+
+<!-- Placeholder for topic body. -->
+<table width="100%" border="0" cellspacing="0" cellpadding="5"><tr valign="top"><td align="left">
+<p>The following is a sample report file. &nbsp;An example of the output follows. &nbsp;Note that all text (commands or parameters) not preceded by a # is written as it appears in the file, including all punctuation and text in a line starting with a #.</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">[SECTIONS] </span></p>
+<p class="p_Normal2"><span class="f_Normal2">#TYPE RECT</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#IF COMPOSITE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,,45,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,PROP_B,,,,,,,,,#PROP_CWIDTH,#PROP_CHEIGHT,#PROP_CDIST,#PROP_CMAT</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ELSE </span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,,46,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,#PROP_B</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDIF</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#END TYPE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#TYPE I</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#IF COMPOSITE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,,1,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,#PROP_TW,#PROP_BF,#PROP_TF,#PROP_BFD,#PROP_TFD,,,,,#PROP_CWIDTH,#PROP_CHEIGHT,#PROP_CDIST,#PROP_CMAT</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ELSE </span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,,50,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,#PROP_TW,#PROP_BF,#PROP_TF,#PROP_BFD,#PROP_TFD &nbsp; &nbsp; </span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDIF</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#END TYPE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#TYPE TUBE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,,3,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,#PROP_T,#PROP_B</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#END TYPE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#TYPE PIPE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,,6,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,#PROP_T</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#END TYPE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#TYPE L</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,,4,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,#PROP_TW,#PROP_BF,#PROP_TF</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#END TYPE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#TYPE TABLE I</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#IF COMPOSITE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,&quot;#PROP_TNAME #PROP_NAME&quot;,1,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,#PROP_TW,#PROP_BF,#PROP_TF,#PROP_BF,#PROP_TF,,,,,#PROP_CWIDTH,#PROP_CHEIGHT,#PROP_CDIST,#PROP_CMAT</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ELSE </span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,&quot;#PROP_TNAME #PROP_NAME&quot;,50,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,#PROP_TW,#PROP_BF,#PROP_TF,#PROP_BF,#PROP_TF &nbsp; &nbsp; </span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDIF</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#END TYPE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#TYPE TABLE [</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,&quot;#PROP_TNAME #PROP_NAME&quot;,2,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,#PROP_TW,#PROP_BF,#PROP_TF</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#END TYPE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#TYPE TABLE RHS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,&quot;#PROP_TNAME #PROP_NAME&quot;,3,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,#PROP_TW,#PROP_BF,#PROP_TF</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#END TYPE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#TYPE TABLE L</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,&quot;#PROP_TNAME #PROP_NAME&quot;,4,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,#PROP_TW,#PROP_BF,#PROP_TF</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#END TYPE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#TYPE TABLE PIPE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,&quot;#PROP_TNAME #PROP_NAME&quot;,6,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,#PROP_TW</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#END TYPE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#TYPE COLD [</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,&quot;#PROP_TNAME #PROP_NAME&quot;,19,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,#PROP_TW,#PROP_BF,#PROP_TF,#PROP_RAD</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#END TYPE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#TYPE COLD [+L</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_NO,&quot;#PROP_TNAME #PROP_NAME&quot;,23,#PROP_MAT,#PROP_MAJOR</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_H,#PROP_TW,#PROP_BF,#PROP_TF,#PROP_RAD,#PROP_LIP</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#END TYPE</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">[REPORT]</span></p>
+<p class="p_Normal2"><span class="f_Normal2">UNITS </span></p>
+<p class="p_Normal2"><span class="f_Normal2">1, #_LUNITS , #_WUNITS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">2, #_LUNITS , #_WUNITS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">NODES </span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP NODES</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#NODE_NO , #NODE_X1 , #NODE_X2 , #NODE_X3</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2"> &nbsp; &nbsp;  </span></p>
+<p class="p_Normal2"><span class="f_Normal2">RESTRAINTS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP RESTRAINTS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#NODE_NO ,#NODE_R1,#NODE_R2,#NODE_R3,#NODE_R4,#NODE_R5,#NODE_R6,#NODE_SYSTEM</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2"> &nbsp; &nbsp;  </span></p>
+<p class="p_Normal2"><span class="f_Normal2">MATERIALS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP MATERIALS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#MAT_NO,&quot;#MAT_NAME&quot;,#MAT_E,#MAT_PR,#MAT_DENS,#MAT_ALPHA,#MAT_G</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#SET UNITS LENGTH CM</span></p>
+<p class="p_Normal2"><span class="f_Normal2">PROPERTIES</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP PROPERTIES</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#PROP_DEF</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#SET UNITS LENGTH USER</span></p>
+<p class="p_Normal2"><span class="f_Normal2"> &nbsp; &nbsp;  </span></p>
+<p class="p_Normal2"><span class="f_Normal2">#IF OFFSET</span></p>
+<p class="p_Normal2"><span class="f_Normal2">OFFSET</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP OFFSET</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#OFF_NO,#OFF_TYPE,#OFF_X1A,#OFF_X2A,#OFF_X3A,#OFF_X1B,#OFF_X2B,#OFF_X3B</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDIF</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#IF BEAMS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">BEAMS </span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP BEAMS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#BEAM_NO,#BEAM_JA,#BEAM_JB,#BEAM_BETA,#BEAM_RA,#BEAM_RJ,#BEAM_M3A,#BEAM_V2A,#BEAM_M3B,#BEAM_V2B,#BEAM_PROP,#BEAM_OFFSET</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDIF</span></p>
+<p class="p_Normal2"><span class="f_Normal2"> &nbsp; </span></p>
+<p class="p_Normal2"><span class="f_Normal2">#IF SPRINGS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">SPRINGS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP SPRINGS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#NODE_NO,#NODE_S1,#NODE_S2,#NODE_S3,#NODE_S4,#NODE_S5,#NODE_S6,#NODE_SYSTEM</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDIF</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#IF RESULTS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">LOADS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP LOADS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOAD_NO,#LOAD_NAME</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP DEFLECTION</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP BYLOAD &nbsp;  </span></p>
+<p class="p_Normal2"><span class="f_Normal2">#NODE_NO,#LOAD_NO,#DEFL_X1,#DEFL_X2,#DEFL_X3,#DEFL_X4,#DEFL_X5,#DEFL_X6</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2"> &nbsp; &nbsp;  </span></p>
+<p class="p_Normal2"><span class="f_Normal2">#IF BEAMS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">BEAM RESULTS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP BRESULTS NEEDS FORCES</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP BYLOAD &nbsp;  </span></p>
+<p class="p_Normal2"><span class="f_Normal2">#BEAM_NO,#LOAD_NO,#BEAM_JA,#BRES_AX,#BRES_V2,#BRES_V3,#BRES_MT,#BRES_M2,#BRES_M3</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#BEAM_NO,#LOAD_NO,#BEAM_JB,#BRES_AXB,#BRES_V2B,#BRES_V3B,#BRES_MTB,#BRES_M2B,#BRES_M3B</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDIF</span></p>
+<p class="p_Normal2"><span class="f_Normal2"> &nbsp; &nbsp;  </span></p>
+<p class="p_Normal2"><span class="f_Normal2">REACTIONS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP REACTIONS</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP BYLOAD &nbsp;  </span></p>
+<p class="p_Normal2"><span class="f_Normal2">#NODE_NO,#LOAD_NO,#REAC_X1,#REAC_X2,#REAC_X3,#REAC_X4,#REAC_X5,#REAC_X6</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDIF</span></p>
+<p class="p_Normal2"><span class="f_Normal2">[END REPORT]</span></p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p>The following is the output generated by the above file for a model consisting of a simply supported beam:</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p>UNITS</p>
+<p>1, meter , ton</p>
+<p>2, meter , ton</p>
+<p>&nbsp;</p>
+<p>NODES</p>
+<p>1 , 0.000 , 0.000 , 0.000</p>
+<p>2 , 5.000 , 0.000 , 0.000</p>
+<p>&nbsp;</p>
+<p>RESTRAINTS</p>
+<p>1 ,1,1,1,1,1,1,</p>
+<p>&nbsp;</p>
+<p>MATERIALS</p>
+<p>1,&quot;CONC&quot;,3000000.00,0.150,2.400,0.000010,1304347.88</p>
+<p>&nbsp;</p>
+<p>PROPERTIES</p>
+<p>1,,46,1,1</p>
+<p>60.000,30.000</p>
+<p>&nbsp;</p>
+<p>BEAMS</p>
+<p>1,1,2,330.00,,,,,,,1,</p>
+<p>&nbsp;</p>
+<p>LOADS</p>
+<p>1,TEST1</p>
+<p>1,1,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000</p>
+<p>2,1,0.000139,-0.004231,0.002443,0.000000,-0.000643,-0.001114</p>
+<p>&nbsp;</p>
+<p>BEAM RESULTS</p>
+<p>1,1,1,-150.000,50.000,0.000,0.000,0.000,125.000</p>
+<p>1,1,2,150.000,0.000,0.000,0.000,0.000,0.000</p>
+<p>&nbsp;</p>
+<p>REACTIONS</p>
+<p>1,1,-150.000,43.301,-25.001,0.000,62.501,108.252</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+
+</td></tr></table>
+
+</body>
+</html>

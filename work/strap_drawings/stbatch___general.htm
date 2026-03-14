@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+   <title>STBatch - General</title>
+   <meta name="generator" content="Help &amp; Manual" />
+   <meta name="keywords" content="STBatch" />
+   <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+   <meta http-equiv="Content-Style-Type" content="text/css" />
+   <link type="text/css" href="default.css" rel="stylesheet" />
+
+<script type="text/javascript" src="helpman_topicinit.js"></script>
+</head>
+<body style="margin: 0px 0px 0px 0px; background: #FFFFFF;">
+
+
+<table width="100%" border="0" cellspacing="0" cellpadding="5" bgcolor="#649CCC">
+  <tr valign="middle">
+    <td align="left">
+      <p class="p_Heading1"><span class="f_Heading1">STBatch - General</span></p>
+
+    </td>
+    <td align="right">
+     <span style="font-size: 9pt">
+     <a href="stbatch___general.htm"><img src="..\html\but_top1.gif" border=0 alt="Top"></a>&nbsp;
+     
+     <a href="run_file_format.htm"><img src="..\html\but_nxt1.gif" border=0 alt="Next"></a>
+     </span>
+    </td>
+  </tr>
+</table>
+
+
+<!-- Placeholder for topic body. -->
+<table width="100%" border="0" cellspacing="0" cellpadding="5"><tr valign="top"><td align="left">
+<p>The <span style="font-style: italic;">STBatch</span> program can be used for two purposes:</p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>to generate ASCII files containing <span style="font-style: italic;">STRAP</span> geometry, loads and results data in the format specified by the user. &nbsp;For example, the format may be suitable for spreadsheet input (delimited) or may be compatible to the input format requirements of any program. &nbsp;Files may also be generated in tabular form suitable for printing.</td></tr></table></div><div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>to run models in “batch mode” without using <span style="font-style: italic;">STRAP</span>’s graphic interactive mode. &nbsp;The program is instructed to solve the model, using either data written in ASCII files, the current geometry/loads, or a combination of both. </td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<p>The program is run from the “Command Line” (DOS) without starting <span style="font-style: italic;">STRAP</span>.</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p>The user must create the following ASCII command file to run the program:</p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">Run file</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">This contains the name/number of the model, the name of the “Report file” (details of the data to be written in the output file). &nbsp;Refer to <a href="run_file_format.htm">Run file - format</a>.</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p>If input/output data is to be written to a file, the following ASCII file must be created:</p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td><span style="font-weight: bold;">Report file</span></td></tr></table></div><p style="margin: 0px 0px 0px 13px;">An ASCII file that contains a series of commands detailing the data to be written to the output file and the format in which to write them. &nbsp;Note that the command syntax is very general so that the same report file can be used for may different models. &nbsp;Refer to <a href="report_file_format.htm">Report file - format</a>.</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p class="p_Heading3"><span class="f_Heading3">How to use the program :</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>Create the &quot;Run file&quot; and the &quot;Report file&quot;</td></tr></table></div><div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>Display the Windows “Command line” on the screen (MS-DOS prompt)</td></tr></table></div><div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>type in the command</td></tr></table></div><p style="margin: 0px 0px 0px 12px;">&gt; <span class="f_Normal2">stbatch  </span><span class="f_Normal2" style="font-style: italic;">run_file_name &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</span>and press [Enter]</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p>Note:</p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>The program returns to Windows mode and displays the progress of the program</td></tr></table></div><div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>If the program solves the model, the screen showing the progress of the solution and any warning and/or error messages is displayed.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+
+</td></tr></table>
+
+</body>
+</html>

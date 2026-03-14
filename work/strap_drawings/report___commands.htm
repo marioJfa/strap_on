@@ -1,0 +1,319 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+   <title>Report - commands</title>
+   <meta name="generator" content="Help &amp; Manual" />
+   <meta name="keywords" content="" />
+   <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+   <meta http-equiv="Content-Style-Type" content="text/css" />
+   <link type="text/css" href="default.css" rel="stylesheet" />
+
+<script type="text/javascript" src="helpman_topicinit.js"></script>
+</head>
+<body style="margin: 0px 0px 0px 0px; background: #FFFFFF;">
+
+
+<table width="100%" border="0" cellspacing="0" cellpadding="5" bgcolor="#649CCC">
+  <tr valign="middle">
+    <td align="left">
+      <p class="p_Heading1"><span class="f_Heading1">Report file - commands</span></p>
+
+    </td>
+    <td align="right">
+     <span style="font-size: 9pt">
+     <a href="stbatch___general.htm"><img src="..\html\but_top1.gif" border=0 alt="Top"></a>&nbsp;
+     <a href="report_file_format.htm"><img src="..\html\but_prv1.gif" border=0 alt="Previous"></a>&nbsp;
+     <a href="report___variables.htm"><img src="..\html\but_nxt1.gif" border=0 alt="Next"></a>
+     </span>
+    </td>
+  </tr>
+</table>
+
+
+<!-- Placeholder for topic body. -->
+<table width="100%" border="0" cellspacing="0" cellpadding="5"><tr valign="top"><td align="left">
+<p>The following commands exist:</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p><span style="font-size: 12pt; font-weight: bold; text-decoration: underline;">#IF</span><span style="font-style: italic;"> </span></p>
+<p><span style="width:19px">&nbsp;</span> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p>
+<p>format:</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p><span class="f_Normal2">#IF condition</span> </p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="57"> &nbsp;.</td><td> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</td></tr></table></div><p> &nbsp;... commands that are executed if condition is True ...</p>
+<p> &nbsp;.</p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="76"><span class="f_Normal2">#ELSE</span></td><td> &nbsp; &nbsp; &nbsp; &nbsp;(optional)</td></tr></table></div><p> &nbsp;.</p>
+<p> &nbsp;... commands that are executed if condition is False ...</p>
+<p> .</p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDIF</span></p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p>The following conditions are available:</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p><span style="text-decoration: underline;">Condition &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p><span style="text-decoration: underline;">True if -</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p class="p_Normal2"><span class="f_Normal2">#IF NODE</span></p>
+</td>
+<td valign="top"><p>nodes have been defined</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p class="p_Normal2"><span class="f_Normal2">#IF BEAM</span></p>
+</td>
+<td valign="top"><p>beams have been defined</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p class="p_Normal2"><span class="f_Normal2">#IF ELEMENT</span></p>
+</td>
+<td valign="top"><p>elements have been defined</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p class="p_Normal2"><span class="f_Normal2">#IF SOLID</span></p>
+</td>
+<td valign="top"><p>solids have been defined</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p class="p_Normal2"><span class="f_Normal2">#IF REST &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>restraints have been defined</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p class="p_Normal2"><span class="f_Normal2">#IF MATERIAL</span></p>
+</td>
+<td valign="top"><p>materials have been defined</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p class="p_Normal2"><span class="f_Normal2">#IF PROPERTY &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>properties have been defined</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p class="p_Normal2"><span class="f_Normal2">#IF COMPOSITE</span></p>
+</td>
+<td valign="top"><p>current property is composite</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p class="p_Normal2"><span class="f_Normal2">#IF OFFSET</span></p>
+</td>
+<td valign="top"><p>offsets have been defined</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p class="p_Normal2"><span class="f_Normal2">#IF LOAD</span></p>
+</td>
+<td valign="top"><p>loads have been defined</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p class="p_Normal2"><span class="f_Normal2">#IF COMB</span></p>
+</td>
+<td valign="top"><p>combinations have been defined</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p><span class="f_Normal2">#IF SPRING &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>springs have been defined</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p class="p_Normal2"><span class="f_Normal2">#IF SYST &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>local restraints systems have been defined</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="120" style="width:120px;"><p class="p_Normal2"><span class="f_Normal2">#IF RESULTS &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>results have been calculated</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p>Note:</p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="19"><span style="font-size: 12pt; font-family: 'Times New Roman'; font-style: italic;">-</span></td><td>the <span class="f_Normal2">#IF</span> commands can be nested</td></tr></table></div><p style="text-indent: -57px; margin: 0px 0px 0px 57px;"><span style="color: #000000;">&nbsp;</span></p>
+<p><span style="font-size: 12pt; font-weight: bold; text-decoration: underline;">#LOOP</span><span style="font-weight: bold;"> </span></p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p>format:</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP looptype</span></p>
+<p><span style="width:19px">&nbsp;</span>.</p>
+<p><span style="width:19px">&nbsp;</span>.</p>
+<p class="p_Normal2"><span class="f_Normal2">#ENDLOOP</span></p>
+<p class="p_Normal2"><span class="f_Normal2">&nbsp;</span></p>
+<p>For example, if the loop type is NODES the program will loop on all nodes in the model and write the lines in the loop to the output file for each node. The parameters will be replaced with the values for the current node. </p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p>Loops may not be nested except the BYLOAD loop that may be inside a results loop (see below).</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p>The following loop types exist:</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p><span style="text-decoration: underline;">looptype &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p><span style="text-decoration: underline;">Loops on all ...</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP NODES &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+</td>
+<td valign="top"><p>nodes</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP BEAMS</span></p>
+</td>
+<td valign="top"><p>beams</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP ELEMENTS</span></p>
+</td>
+<td valign="top"><p>elements</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP SOLIDS</span></p>
+</td>
+<td valign="top"><p>solids</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP RESTRAINT</span></p>
+</td>
+<td valign="top"><p>nodes with restraints</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP MATERIAL</span></p>
+</td>
+<td valign="top"><p>materials</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP PROPERTY</span></p>
+</td>
+<td valign="top"><p>defined properties</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP OFFSETS</span></p>
+</td>
+<td valign="top"><p>offset types</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP SYSTEM</span></p>
+</td>
+<td valign="top"><p>local restraints systems</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP SPRING</span></p>
+</td>
+<td valign="top"><p>nodes with springs</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP LOAD</span></p>
+</td>
+<td valign="top"><p>loads. Not used for results - only for displaying load case titles</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP COMB</span></p>
+</td>
+<td valign="top"><p>combinations. Not used for results - only for displaying combination titles</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP DEFLECT</span></p>
+</td>
+<td valign="top"><p>nodes for deflection results</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP REACTIONS</span></p>
+</td>
+<td valign="top"><p>nodes with reactions</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP SPDEFLEC</span></p>
+</td>
+<td valign="top"><p>beams, &nbsp;for span deflection</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP AXIAL</span></p>
+</td>
+<td valign="top"><p>beams, &nbsp;for axial stresses</p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="136" style="width:136px;"><p class="p_Normal2"><span class="f_Normal2">#LOOP SPSTRESS</span></p>
+</td>
+<td valign="top"><p>spring stresses</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p>The result files contain only node results and all beam/element results must be computed:</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP BRESULT (NEEDS (FORCES) ( DEFLECT) (AXIAL))</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>loops on all beams results. If the loop includes parameters for various beam results then the relevant <span class="f_Normal2">NEEDS</span> must be added so that the program will compute them.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP ERESULT {NEEDS (MOMENT) (FORCE) (STRESS) (S-) (PRINCP-) (WOOD) (Q) (AREA) (NODES))</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>loops on elements results. &nbsp;If the loop includes parameters for various element results then the relevant <span class="f_Normal2">NEEDS</span> must be added so that the program will compute them. If <span class="f_Normal2">NODES</span> is specified then results at nodes will be available.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP SOLRESUL (NEEDS (STRESSES) (PRINCIPAL) (NODES))</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>loops on solid results. If the loop includes parameters for various solid element results then the relevant <span class="f_Normal2">NEEDS</span> must be added so that the program will compute them. If <span class="f_Normal2">NODES</span> is specified then results at nodes will be available.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#LOOP BYLOAD</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #000000; text-decoration: none;">&#183;</span></td><td>All result loops by default assign the value of envelope results to the parameters. If results for each load combination are required, add a <span style="font-family: 'CG Times'; color: #800000;">#LOOP BYLOAD</span> command inside the result loop. This is the only case where nested loops are allowed. </td></tr></table></div><p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 12px;">If no combinations were defined, the <span class="f_Normal2">#LOOP BYLOAD</span> will display the results for load cases.</p>
+<p style="margin: 0px 0px 0px 12px;"><span style="color: #000000;">&nbsp;</span></p>
+<p><span style="font-size: 12pt; font-weight: bold; text-decoration: underline;">#SET</span><span style="font-style: italic;"> </span></p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p>The <span class="f_Normal2">#SET</span> commands define the values of general parameters. A command applies to all lines following it.</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p>The following <span class="f_Normal2">#SET</span> commands may be written in the file:</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #993300; text-decoration: none;">&#183;</span></td><td><span class="f_Normal2">#SET COMMAND </span><span class="f_Normal2" style="font-style: italic;">char</span></td></tr></table></div><p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 12px;">This command instructs the program that <span style="font-family: 'CG Times'; font-style: italic; color: #800000;">char</span> will be at the start of all following command lines and parameters instead of <span style="font-family: 'CG Times'; color: #800000;">#</span>.  <span style="font-family: 'CG Times'; color: #800000;">A-Z</span>, <span style="font-family: 'CG Times'; color: #800000;">a-z</span> and <span style="font-family: 'CG Times'; color: #800000;">0-9</span> cannot be specified.</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;">For example:</p>
+<p class="p_Normal2" style="margin: 0px 0px 0px 12px;"> <span class="f_Normal2">#SET COMMAND &amp;</span></p>
+<p class="p_Normal2" style="margin: 0px 0px 0px 12px;"><span class="f_Normal2"> &amp;SET UNITS ........</span><span style="font-family: 'CG Times'; color: #800000;"> </span>(<span class="f_Normal2">#SET UNITS</span><span style="font-family: 'CG Times'; color: #800000;"> .</span> will not be considered a command)</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #993300; text-decoration: none;">&#183;</span></td><td><span class="f_Normal2">#SET UNITS LENGTH {M CM MM IN FEET USER}</span></td></tr></table></div><p class="p_Normal2" style="margin: 0px 0px 0px 13px;"><span class="f_Normal2">#SET UNITS WEIGHT {TON KG KN GRAM POUND KIP NEWTON USER}</span></p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 14px;">Revise the length and force units, where  <span style="font-family: 'CG Times'; color: #800000;">USER</span> returns to the units defined by the user in the geometry</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #993300; text-decoration: none;">&#183;</span></td><td><span class="f_Normal2">#SET NAME UNITS { M CM MM IN FEET TON KG KN GRAM POUND KIP NEWTON) name</span></td></tr></table></div><p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 12px;">Defines the text written in the output file for the unit variable specified. &nbsp;The default is the complete unit name. &nbsp;For example, to write “mm.” instead of “millimeter”, write the command:</p>
+<p class="p_Normal2" style="margin: 0px 0px 0px 15px;"><span class="f_Normal2">#SET NAME UNITS MM mm.</span></p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #993300; text-decoration: none;">&#183;</span></td><td><span class="f_Normal2">#SET FORMAT &nbsp;n1.d1 &nbsp;n2.d2 …. </span></td></tr></table></div><p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;">Specify the format for real numbers in the output line where <span class="f_Normal2">n1.d1</span> specifies the format for the first real no., <span class="f_Normal2">n2.d2</span> for the second, &nbsp;etc. </p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 13px;">Note:</p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td><span class="f_Normal2">n1 &nbsp; &nbsp; &nbsp; &nbsp;</span>= &nbsp; &nbsp; &nbsp; &nbsp;the total length of the number (including the decimal point and minus sign), <span class="f_Normal2">d1</span> = is the no. of digits after decimal point. For example, <span class="f_Normal2">F7.3</span><span style="font-family: 'CG Times'; color: #800000;"> </span>is adequate for 123.456 or &nbsp;-12.345</td></tr></table></div><div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>If there are more numbers than formats, the last format applies to all the rest.</td></tr></table></div><div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>If the total length of a number with <span class="f_Normal2">d1</span> digits exceeds <span class="f_Normal2">n1</span>, less digits will be added after the decimal. &nbsp;For example, 12345.678 will be written as 12345.7 for  <span class="f_Normal2">F7.3.</span></td></tr></table></div><div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 13px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Wingdings'; font-style: normal; color: #000000; text-decoration: none;">&#250;</span></td><td>The number will be padded with leading blanks if shorter.</td></tr></table></div><p><span style="color: #000000;">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table border="0" cellpadding="0" cellspacing="0" style="line-height: normal;"><tr style="vertical-align:baseline" valign="baseline"><td width="13"><span style="font-size: 10pt; font-family: 'Symbol'; font-style: normal; color: #993300; text-decoration: none;">&#183;</span></td><td><span class="f_Normal2">#SET ZERO {YES NO}</span></td></tr></table></div><p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p style="margin: 0px 0px 0px 12px;">if <span class="f_Normal2">NO</span> (default), integers with 0 value will not be written to the file.</p>
+<p style="margin: 0px 0px 0px 12px;"><span style="color: #000000;">&nbsp;</span></p>
+
+</td></tr></table>
+
+</body>
+</html>

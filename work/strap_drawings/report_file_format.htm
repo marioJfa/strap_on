@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+   <title>Report file format</title>
+   <meta name="generator" content="Help &amp; Manual" />
+   <meta name="keywords" content="" />
+   <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+   <meta http-equiv="Content-Style-Type" content="text/css" />
+   <link type="text/css" href="default.css" rel="stylesheet" />
+
+<script type="text/javascript" src="helpman_topicinit.js"></script>
+</head>
+<body style="margin: 0px 0px 0px 0px; background: #FFFFFF;">
+
+
+<table width="100%" border="0" cellspacing="0" cellpadding="5" bgcolor="#649CCC">
+  <tr valign="middle">
+    <td align="left">
+      <p class="p_Heading1"><span class="f_Heading1">Report file - format</span></p>
+
+    </td>
+    <td align="right">
+     <span style="font-size: 9pt">
+     <a href="stbatch___general.htm"><img src="..\html\but_top1.gif" border=0 alt="Top"></a>&nbsp;
+     <a href="run_file_format.htm"><img src="..\html\but_prv1.gif" border=0 alt="Previous"></a>&nbsp;
+     <a href="report___commands.htm"><img src="..\html\but_nxt1.gif" border=0 alt="Next"></a>
+     </span>
+    </td>
+  </tr>
+</table>
+
+
+<!-- Placeholder for topic body. -->
+<table width="100%" border="0" cellspacing="0" cellpadding="5"><tr valign="top"><td align="left">
+<p>The report file specifies the data type and format to be written to the output file.</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p>The general format for the file is:</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">[SECTIONS]</span></p>
+<p style="margin: 0px 0px 0px 12px;"><span style="width:19px">&nbsp;</span><span style="font-weight: bold;">.</span></p>
+<p style="margin: 0px 0px 0px 12px;">data format for each section type; used when writing section data in the <span style="font-family: 'CG Times'; color: #800000;">[REPORT] </span>section</p>
+<p style="margin: 0px 0px 0px 12px;"><span style="width:19px">&nbsp;</span><span style="font-weight: bold;">.</span></p>
+<p class="p_Normal2"><span class="f_Normal2">[REPORT]</span></p>
+<p><span style="width:19px">&nbsp;</span>.</p>
+<p><span style="width:19px">&nbsp;</span><span class="f_Normal2">#IF </span>  <span style="font-style: italic;">a condition is met</span></p>
+<p><span style="width:19px">&nbsp;</span> &nbsp; &nbsp; &nbsp; &nbsp;<span class="f_Normal2">#LOOP</span> <span style="font-style: italic;">on a data type</span></p>
+<p><span style="width:19px">&nbsp;</span> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span style="font-weight: bold;">.</span></p>
+<p><span style="width:19px">&nbsp;</span> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span style="font-style: italic;">write specified data to file in specified format</span></p>
+<p><span style="width:19px">&nbsp;</span> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span style="font-weight: bold;">.</span></p>
+<p><span style="width:19px">&nbsp;</span> &nbsp; &nbsp; &nbsp; &nbsp;<span class="f_Normal2"># ENDLOOP</span></p>
+<p class="p_Normal2" style="margin: 0px 0px 0px 18px;"><span class="f_Normal2">#ENDIF</span></p>
+<p><span style="width:19px">&nbsp;</span><span style="font-weight: bold;">.</span></p>
+<p><span style="width:19px">&nbsp;</span><span style="font-style: italic;">more</span> <span class="f_Normal2">#IF, #LOOP</span></p>
+<p><span style="width:19px">&nbsp;</span><span style="font-weight: bold;">.</span></p>
+<p class="p_Normal2"><span class="f_Normal2">[END]</span></p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p style="text-indent: -57px; margin: 0px 0px 0px 57px;"><span style="font-size: 12pt; font-family: 'Times New Roman'; font-weight: bold; color: #000080;">[SECTIONS]</span> </p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p>This section specifies the format for the beams section types output. &nbsp;When the program encounters a #PROP_DEF command in [REPORT], it determines the section type and uses the relevant format defined in [SECTIONS]</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p>Format:</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#TYPE </span><span class="f_Normal2" style="font-style: italic;">type_name</span></p>
+<p><span style="width:19px">&nbsp;</span><span style="font-weight: bold;">.</span></p>
+<p> &nbsp; &nbsp; &nbsp;output format for <span class="f_Normal2" style="font-style: italic;">type_name</span></p>
+<p><span style="width:19px">&nbsp;</span><span style="font-weight: bold;">.</span></p>
+<p class="p_Normal2"><span class="f_Normal2">#END TYPE</span></p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p>The command is repeated for every section type required.</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p><span class="f_Normal2" style="font-style: italic;">type_name</span> can be one of:</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<div style="text-align: left; text-indent: 0px; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"><table cellspacing="0" cellpadding="0" border="0" style="border: none; border-spacing:0px;">
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="141" style="width:141px;"><p>Computed sections</p>
+</td>
+<td valign="top" width="20" style="width:20px;"><p> :</p>
+</td>
+<td valign="top"><p><span class="f_Normal2">RECT &nbsp; PIPE &nbsp; [ &nbsp; L &nbsp; &nbsp;I &nbsp; TUBE &nbsp; T &nbsp; CIRCLE</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="141" style="width:141px;"><p>Section from table:</p>
+</td>
+<td valign="top" width="20" style="width:20px;"><p> :</p>
+</td>
+<td valign="top"><p><span class="f_Normal2">TABLE</span> followed by one of -</p>
+<p><span class="f_Normal2">I &nbsp; [ &nbsp; RHS &nbsp; L &nbsp; T &nbsp; PIPE &nbsp; 2L &nbsp; 2[ &nbsp; I+[ &nbsp; I_UNEQUAL &nbsp; L_EDGE_TO_EDGE &nbsp; I+PLATE &nbsp; [+[ &nbsp;2[FACE_TO_FACE &nbsp;I+I &nbsp;I+H </span></p>
+<p style="margin: 0px 0px 0px 7px;"> - or -</p>
+<p><span class="f_Normal2">TABLE &nbsp;ALL</span> for Table sections not included in <span class="f_Normal2">[SECTIONS]</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="141" style="width:141px;"><p>Cold formed sections</p>
+</td>
+<td valign="top" width="20" style="width:20px;"><p> :</p>
+</td>
+<td valign="top"><p>COLD &nbsp; followed by one of -</p>
+<p class="p_Normal2"><span class="f_Normal2">[ &nbsp;[+LIP &nbsp; HAT &nbsp; L &nbsp; Z &nbsp; Z+LIP</span></p>
+</td>
+</tr>
+<tr style="text-align:left;vertical-align:top;">
+<td valign="top" width="141" style="width:141px;"><p>All other sections</p>
+</td>
+<td valign="top" width="20" style="width:20px;"><p> :</p>
+</td>
+<td valign="top"><p><span class="f_Normal2">OTHER</span></p>
+</td>
+</tr>
+</table>
+</div>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p>For details on the output format for each <span class="f_Normal2" style="font-style: italic;">type_name</span>, refer to <a href="report_file___parameters.htm">Report file - parameters</a>.</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+<p style="text-indent: -57px; margin: 0px 0px 0px 57px;"><span style="font-size: 12pt; font-family: 'Times New Roman'; font-weight: bold; color: #000080;">[REPORT]</span> </p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p>The report file consists of lines with commands and parameters. All lines that are not commands &nbsp;will be written to the output file as the appear in the report file (including punctuation), but the parameters will be replaced by the model data.</p>
+<p class="p_5pt"><span class="f_5pt">&nbsp;</span></p>
+<p>All parameters and commands start with the character #. &nbsp; A different character may be selected (refer to <a href="report___commands.htm">Report - commands</a> ) , but # will be used in this manual.</p>
+<p><span style="color: #000000;">&nbsp;</span></p>
+
+</td></tr></table>
+
+</body>
+</html>
