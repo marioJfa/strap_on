@@ -1,0 +1,6 @@
+MODEL 2 DIR D:\Users\mario\Desktop\claude\Aya_Strap\work\mario_building
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v3\report_modal.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_building\modal.csv
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v3\report_story_weights.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_building\story_weights.csv
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_deflections.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_building\deflections_m2.csv
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_reactions.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_building\reactions_m2.csv
+END

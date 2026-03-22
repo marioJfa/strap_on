@@ -29,32 +29,37 @@
 </head>
 <body>
 
-<h1>Structural Analysis Package — mario0 Floor Model</h1>
-<p><strong>Project:</strong> 14-Story RC Building | Single Floor Analysis<br>
-<strong>Standards:</strong> IS 466 &nbsp;|&nbsp; IS 1225 &nbsp;|&nbsp; IS 413<br>
-<strong>Software:</strong> ATIR STRAP FEM (7,910 nodes, 7,650 elements) + Python visualization<br>
+<h1>ספר חישובים — Structural Calculation Book</h1>
+<h2 style="margin-top:6px;font-size:1em;color:#555;font-weight:normal">14-Story RC Building | IS 466 · IS 1225 · IS 413 | ATIR STRAP + Python</h2>
+
+<p><strong>Project:</strong> 14-Story RC Building (mario0 floor model)<br>
+<strong>Standards:</strong> IS 466 &nbsp;|&nbsp; IS 1225/412 &nbsp;|&nbsp; IS 413 &nbsp;|&nbsp; IS 898 &nbsp;|&nbsp; IS 13080<br>
+<strong>Software:</strong> ATIR STRAP FEM (7,910 nodes, 7,650 elements, 71 beams) + Python post-processing<br>
 <strong>Generated:</strong> 2026-03-14</p>
 
 <div class="summary">
-  <div class="stat"><div class="num" style="color:#dc3545">4</div><div class="lbl">FAIL items</div></div>
-  <div class="stat"><div class="num" style="color:#ffc107">2</div><div class="lbl">WARN items</div></div>
-  <div class="stat"><div class="num" style="color:#28a745">7</div><div class="lbl">PASS items</div></div>
+  <div class="stat"><div class="num" style="color:#dc3545">4</div><div class="lbl">Compliance FAIL</div></div>
+  <div class="stat"><div class="num" style="color:#28a745">71/71</div><div class="lbl">Beams PASS IS466</div></div>
+  <div class="stat"><div class="num">6,246</div><div class="lbl">Base shear (kN)</div></div>
+  <div class="stat"><div class="num">1.24s</div><div class="lbl">Period T1</div></div>
   <div class="stat"><div class="num">7,650</div><div class="lbl">FEM elements</div></div>
-  <div class="stat"><div class="num">9</div><div class="lbl">Drawings</div></div>
+  <div class="stat"><div class="num">22</div><div class="lbl">Drawings total</div></div>
 </div>
 
 <div class="notice">
-<strong>Key Actions Required:</strong>
+<strong>Known Non-Compliance (pending GUI re-solve in STRAP):</strong>
 <ul>
-<li>Increase live load from 1.5 → 2.0 kN/m² (IS 1225 — currently non-compliant)</li>
-<li>Increase concrete cover from 25 → 30mm (IS 466 coastal XC2 exposure)</li>
-<li>Check long-term deflection with creep φ=2.5 — may require deeper slab or pre-camber</li>
-<li>Complete full seismic analysis with 3D building model (mario.zip — Phase 4)</li>
+<li>Live load LL = 1.5 kN/m² &lt; IS 1225 minimum 2.0 kN/m² — model mario0_compliant prepared (LL patched to 0.20 t/m²)</li>
+<li>Cover = 25mm &lt; IS 466 minimum 30mm (XC2 coastal) — patched in CONC001.DAT</li>
+<li>Long-term deflection exceeds L/250 — re-check after correct LL re-solve</li>
 </ul>
 </div>
 
 <p>
-<a class="btn" href="compliance_report.html" target="_blank">Open Compliance Report</a>
+<a class="btn" href="compliance_report.html" target="_blank">IS 466 Compliance Report</a>
+<a class="btn" href="support_report.html" target="_blank">Seismic + Columns + Foundation</a>
+<a class="btn" href="beam_design_report.html" target="_blank">Beam Design (IS 466 §6-7)</a>
+<a class="btn" href="detail_drawings_report.html" target="_blank">Detail Drawings (Phase 7)</a>
 </p>
 
 <h2>Structural Drawings</h2>
@@ -144,15 +149,17 @@
 
 </div>
 
-<h2>Next Phases</h2>
+<h2>ספר חישובים — Calculation Book Progress</h2>
 <table style="background:white;border-collapse:collapse;width:100%;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.1)">
-<tr style="background:#1a3a6b;color:white"><th style="padding:10px">Phase</th><th style="padding:10px">Task</th><th style="padding:10px">Input</th><th style="padding:10px">Status</th></tr>
-<tr><td style="padding:8px 10px">1</td><td style="padding:8px 10px">Floor slab analysis + compliance</td><td style="padding:8px 10px">mario0.zip</td><td style="padding:8px 10px" style="color:#28a745">✓ Complete</td></tr>
-<tr style="background:#f9f9f9"><td style="padding:8px 10px">2</td><td style="padding:8px 10px">Reinforcement drawings</td><td style="padding:8px 10px">STRAP CSV exports</td><td style="padding:8px 10px">✓ Complete</td></tr>
-<tr><td style="padding:8px 10px">3</td><td style="padding:8px 10px">Critical beam detailed design</td><td style="padding:8px 10px">mario2.zip (BEAMD)</td><td style="padding:8px 10px">Pending</td></tr>
-<tr style="background:#f9f9f9"><td style="padding:8px 10px">4</td><td style="padding:8px 10px">Full seismic analysis</td><td style="padding:8px 10px">mario.zip (14-story)</td><td style="padding:8px 10px">Pending</td></tr>
-<tr><td style="padding:8px 10px">5</td><td style="padding:8px 10px">Foundation design</td><td style="padding:8px 10px">mario.zip reactions</td><td style="padding:8px 10px">Pending</td></tr>
-<tr style="background:#f9f9f9"><td style="padding:8px 10px">Model Edit</td><td style="padding:8px 10px">Update mario0 for IS compliance → copy to all 14 floors</td><td style="padding:8px 10px">mario0.zip</td><td style="padding:8px 10px">Queued</td></tr>
+<tr style="background:#1a3a6b;color:white"><th style="padding:10px">Part</th><th style="padding:10px">Content</th><th style="padding:10px">STRAP Source</th><th style="padding:10px">Status</th></tr>
+<tr><td style="padding:8px 10px">A — Loads &amp; compliance</td><td style="padding:8px 10px">LL, cover, deflection, As_min checks</td><td style="padding:8px 10px">slab_moments, deflections, reactions CSV</td><td style="padding:8px 10px;color:green">✓ Done</td></tr>
+<tr style="background:#f9f9f9"><td style="padding:8px 10px">B1 — Slab design</td><td style="padding:8px 10px">Mx/My maps, As maps, deflection plan</td><td style="padding:8px 10px">slab_moments, geometry CSV</td><td style="padding:8px 10px;color:green">✓ Done</td></tr>
+<tr><td style="padding:8px 10px">B2 — Beam design</td><td style="padding:8px 10px">IS 466 §6-7, 71 beams, 2 critical detail</td><td style="padding:8px 10px">beam_forces CSV</td><td style="padding:8px 10px;color:green">✓ Done</td></tr>
+<tr style="background:#f9f9f9"><td style="padding:8px 10px">B3 — Seismic IS 413</td><td style="padding:8px 10px">Fb=6246kN, T1=1.24s, story forces, drift</td><td style="padding:8px 10px">reactions CSV × 14 floors</td><td style="padding:8px 10px;color:green">✓ Done</td></tr>
+<tr><td style="padding:8px 10px">B4 — Columns/Walls</td><td style="padding:8px 10px">N-M interaction, slenderness, wall design</td><td style="padding:8px 10px">reactions CSV</td><td style="padding:8px 10px;color:green">✓ Done</td></tr>
+<tr style="background:#f9f9f9"><td style="padding:8px 10px">B5 — Foundation</td><td style="padding:8px 10px">Pad/combined/pile plan, IS 466 §8+IS13080</td><td style="padding:8px 10px">reactions CSV</td><td style="padding:8px 10px;color:green">✓ Done</td></tr>
+<tr><td style="padding:8px 10px">B6 — Detail drawings</td><td style="padding:8px 10px">Beam-col, wall-slab, elevator, 14-floor section</td><td style="padding:8px 10px">STRAP geometry + IS 466 standard details</td><td style="padding:8px 10px;color:green">✓ Done</td></tr>
+<tr style="background:#fff3cd"><td style="padding:8px 10px">⚠ Compliant model</td><td style="padding:8px 10px">LL=0.20, cover=30mm — needs STRAP GUI re-solve</td><td style="padding:8px 10px">mario0_compliant/</td><td style="padding:8px 10px;color:#b06000">OPEN — user action needed</td></tr>
 </table>
 
 <footer>

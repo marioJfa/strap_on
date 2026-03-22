@@ -1,0 +1,5 @@
+MODEL 3 DIR D:\STRAP_TRIAL\Models
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_geometry.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_building\geometry_m3.csv
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_deflections.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_building\deflections_m3.csv
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_reactions.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_building\reactions_m3.csv
+END

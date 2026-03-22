@@ -1,0 +1,10 @@
+MODEL 1 DIR D:\Users\mario\Desktop\claude\Aya_Strap\work\mario0_compliant
+LOADS D:\Users\mario\Desktop\claude\Aya_Strap\work\mario0_compliant\STAT001.DAT
+SOLVE
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_geometry.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_compliant\geometry.csv
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_slab_moments.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_compliant\slab_moments.csv
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_slab_byload.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_compliant\slab_byload.csv
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_beam_forces.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_compliant\beam_forces.csv
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_reactions.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_compliant\reactions.csv
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_deflections.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_compliant\deflections.csv
+END

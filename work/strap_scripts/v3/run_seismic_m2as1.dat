@@ -1,0 +1,5 @@
+MODEL 1 DIR D:\STRAP_TRIAL\Models_seismic_export
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_deflections.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_building\deflections_seismic.csv
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_reactions.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_building\reactions_seismic.csv
+REPORT D:\Users\mario\Desktop\claude\Aya_Strap\work\strap_scripts\v2\report_geometry.dat D:\Users\mario\Desktop\claude\Aya_Strap\work\exported_building\geometry_seismic.csv
+END
