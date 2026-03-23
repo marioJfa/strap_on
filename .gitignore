@@ -42,7 +42,6 @@ work/compliance_and_drawings/drawings/deflection_plan.png
 work/compliance_and_drawings/drawings/moment_zones_plan.png
 work/compliance_and_drawings/drawings/reactions_diagram.png
 work/compliance_and_drawings/drawings/slab_section_detail.png
-work/compliance_and_drawings/drawings/seismic/
 
 # ── Generated Excel files ────────────────────────────────────────
 *.xlsx
@@ -62,3 +61,4 @@ work/new_model/index.html
 
 # ── Claude local settings ────────────────────────────────────────
 .claude/settings.local.json
+466_2_0.pdf
