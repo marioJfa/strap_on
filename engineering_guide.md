@@ -874,21 +874,29 @@ Select D and L such that P_service ≤ P_allow:
 ### 9.3 Step 3 — Longitudinal Reinforcement (IS 466/2 §31.2 + IS 940)
 
 ```
-Minimum reinforcement ratio (three sources — take governing):
-  IS 940:       ρ_min = 0.50%
-  IS 466/2:     As_min = 2,500 mm²  (for Ag between 0.5 and 1.0 m²)
-  Geotech rpt:  ρ_min interpolated (0.3% at Ø60cm → 0.5% at Ø150cm)
+Minimum reinforcement ratio — IS 466/2 §31.2.2.2 (three zones):
+  Ag ≤ 0.50 m²               → ρ_min = 0.50%
+  0.50 m² < Ag < 1.00 m²    → interpolate between 0.50% and 0.25%;
+                                 As_min ≥ 2,500 mm² in all cases
+  Ag ≥ 1.00 m²               → ρ_min = 0.25%; As_min ≥ 2,500 mm²
+
+  IS 940:      ρ_min = 0.50%  (governs over IS 466 for all project piles)
+  Geotech rpt: ρ_min interpolated (0.3% at Ø60cm → 0.5% at Ø150cm)
   → Governing: ρ_min = 0.50%  (IS 940 controls in all cases)
 
 As_min = max(0.005 × Ag,  2,500 mm²)
 
-Min bar diameter: Φ ≥ 16 mm (IS 466/2 §31.2.2); IS 940 allows Φ ≥ 12 mm → use Φ18
-Min bar count:    n ≥ 6 bars, symmetrically arranged
-Max bar spacing:  s ≤ 200 mm between bars
-Cover:            30 mm (LOCKED)
+Min bar diameter: Φ ≥ 16 mm (IS 466/2 §31.2.2.2); IS 940 allows Φ ≥ 12 mm → use Φ18
+Min bar count:    n ≥ 6 bars, axi-symmetrically arranged
+Max bar spacing:  s ≤ 200 mm between bars at pile perimeter
+
+PILE COVER (IS 466/2 §31.2.2.2):
+  cover_pile = 60 mm  ← different from slab/beam/column cover (30 mm)
+  Standard states: "כיסוי הזיון המינימלי בכלונס 60 מ"מ"
+  Use geotechnical report value if it requires more.
 
 Bar ring geometry:
-  ds    = cover + Φ_spiral + Φ_main/2 = 30 + 8 + Φ_main/2
+  ds    = cover_pile + Φ_spiral + Φ_main/2 = 60 + 8 + Φ_main/2
   Ds    = D − 2×ds   (diameter of bar ring)
   s_bar = π × Ds / n  (arc spacing between bar centres)
 ```
@@ -898,30 +906,36 @@ Bar ring geometry:
   Ag    = π × 900² / 4 = 636,173 mm²
   As_min = max(0.005 × 636,173,  2,500) = max(3,181,  2,500) = 3,181 mm²
 
-  ds    = 30 + 8 + 9 = 47 mm
+  ds    = 60 + 8 + 9 = 77 mm  (pile cover = 60mm)
   Choose 14Φ18:
     As    = 14 × π×18²/4 = 14 × 254.5 = 3,562 mm²  (ρ = 0.56%)  ≥  0.50% ✓
-    Ds    = 900 − 2×47 = 806 mm
-    s_bar = π × 806 / 14 = 181 mm  ≥  min spacing (100 mm for Φ18) ✓
+    Ds    = 900 − 2×77 = 746 mm
+    s_bar = π × 746 / 14 = 167 mm  ≤ 200 mm ✓
 ```
 
 ### 9.4 Step 4 — Helical (Transverse) Reinforcement (IS 466/2 §31.2.2 + IS 940)
 
 ```
-Helical bar diameter:
-  Φh ≥ max(8 mm, 0.25 × ΦL) = max(8, 0.25×18) = 8 mm  → use Φ8
+Helical bar diameter (IS 466/2 §31.2.2.2):
+  Φh ≥ max(8 mm, 0.25 × ΦL) = max(8, 0.25×18) = max(8, 4.5) = 8 mm  → use Φ8
 
-Standard zone pitch:
-  sh ≤ min(0.25×D, 250 mm) = min(225, 250) = 225 mm  → use Φ8@200 mm
+Standard zone pitch (IS 466/2 §31.2.2.2):
+  sh ≤ min(2×D, 250 mm)
+  D=900mm:  min(1800, 250) = 250 mm  → use Φ8@200 mm
+  D=1000mm: min(2000, 250) = 250 mm  → use Φ8@200 mm
+  [Corrected from min(0.25×D, 250mm) — that formula was wrong]
 
-Top confinement zone (IS 413 — seismic requirement):
-  h_top = max(2 × D, 1,500 mm) = max(2×900, 1,500) = max(1,800, 1,500) = 1,800 mm
-  sh_top ≤ 0.5 × sh_standard = 0.5 × 200 = 100 mm  → use Φ8@100 mm
-  IS 413 also requires: sh ≤ 120 mm in top section of pile ✓
+Top confinement zone (IS 466/2 §31.2.2.2 + IS 413):
+  h_top ≥ max(2×D, 1,500 mm)
+    D=900mm:  max(1800, 1500) = 1,800 mm = 1.8 m
+    D=1000mm: max(2000, 1500) = 2,000 mm = 2.0 m
+    D=1100mm: max(2200, 1500) = 2,200 mm = 2.2 m
+  IS 466/2 pitch limit:  sh_top ≤ 0.5 × sh_standard = 0.5 × 250 = 125 mm
+  IS 413 seismic:        sh_top ≤ 100 mm  (governs — use this)
 
-Zone summary:
-  Top zone  (pile head to −1.8 m):  Φ8 @ 100 mm  (confinement + seismic)
-  Lower zone (−1.8 m to pile tip):  Φ8 @ 200 mm  (standard)
+Zone summary (D=900mm example):
+  Top zone  (pile head to −1.8 m):  Φ8 @ 100 mm  (IS 413 seismic governs)
+  Lower zone (−1.8 m to pile tip):  Φ8 @ 200 mm  (standard zone)
 ```
 
 ### 9.4b — IS 466/2 Table 5.1 — βs and βc Coefficients (Biaxial Bending)

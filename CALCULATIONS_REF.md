@@ -188,7 +188,7 @@ work/new_model/exported/deflections.csv     DZ per node
 |-----------|-------|-------|
 | Soil class | C | Alluvial coastal, IS 413 Table 1 |
 | Ss | 0.150 g | MCE short-period |
-| S1 | 0.040 g | MCE 1-second |
+| S1 | 0.040 g | MCE 1-second — engineer-confirmed ✓ |
 | Fa | 1.60 | IS 413 Table 2 |
 | Fv | 2.40 | IS 413 Table 3 |
 | SDS = Fa×Ss | **0.240 g** | |
@@ -197,7 +197,7 @@ work/new_model/exported/deflections.csv     DZ per node
 | Ts | 0.400 s | |
 | TL | 7.0 s | |
 | I | 1.0 | Residential (IS 413 Table 4) |
-| K | 1.5 | From STRAP model setup ⚠ CLAUDE.md says 2.4 — verify |
+| K | 1.5 | Engineer-confirmed ✓ |
 | kq | 0.20 | IS 413 Table 8, residential |
 
 ### Building Geometry (14-story model — GEOIN002.DAT)
@@ -264,7 +264,7 @@ replace with STRAP CQC per-story deflections (requires dynamic stbatch licence).
 
 | # | Item | Impact |
 |---|------|--------|
-| 1 | K = 1.5 vs K = 2.4 in CLAUDE.md — verify IS 413 Table 5 row | Changes V_base by 60% |
+| 1 | K = 1.5 — engineer-confirmed ✓ (CLAUDE.md K=2.4 was wrong — ignore) | Closed |
 | 2 | LL_int = 1.5 kN/m² < IS 1225 min 2.0 kN/m² | Re-run STRAP if changed |
 | 3 | CQC drift from STRAP (dynamic licence) | Replace shear-beam drift estimates |
 | 4 | 85% base shear rule: CQC V ≥ 0.85×10,092 = 8,578 kN | Check STRAP modal output |
@@ -334,9 +334,30 @@ K = **1.5** (engineer-confirmed, from STRAP model setup)
 | Utilisation | **0.967** | ✓ PASS |
 | IS 940 Z | 793 tf | > 0 → compression ✓ |
 | Longitudinal bars | **16Φ18** | ρ = 0.518% > 0.5% ✓ |
-| Bar ring Ds | 906 mm | spacing 178 mm > 100 mm ✓ |
-| Helical | Φ8@100 (top 2.2m) / Φ8@200 | IS 413 confinement |
+| Cover (pile) | **60 mm** | IS 466/2 §31.2.2.2 — different from slab 30mm |
+| ds = 60+8+9 | 77 mm | cover_pile + Φ_spiral + Φ18/2 |
+| Bar ring Ds | **846 mm** | D − 2×77 = 1000−154 (updated from 906mm which used wrong 30mm cover) |
+| Bar spacing | 166 mm ≤ 200 mm ✓ | π×846/16 |
+| Helical pitch formula | sh ≤ min(2×D, 250mm) = 250mm | Standard zone: use Φ8@200mm |
+| Helical top zone | Φ8@100 (top 2.0m = max(2×1000,1500)) | IS 413 seismic governs (≤100mm) |
+| Helical lower zone | Φ8@200 | Standard zone |
 | VRd,c | 362 kN > Vh = 110 kN | ✓ PASS |
+
+### M.3b Pile Plan + Schedule (pile_plan.py — 2026-03-23)
+
+| Parameter | Value |
+|-----------|-------|
+| Clusters | 71 (FZ > 10 kN, Comb 1, Z=0 ground floor) |
+| COL / WALL / CORE | 60 / 6 / 5 |
+| Total piles | **85** |
+| Max P_service | 23,729 kN (2,419 tf) — core wall X≈8.9m |
+| Max n_piles/cluster | 5 (core wall, 5×Ø1500mm L=30m) |
+| Max utilisation | **0.995** ✓ PASS — all 71 clusters |
+| Service load | Comb 1 × 14 floors |
+
+Files: `drawings/pile_plan.png`, `drawings/pile_plan.dxf`, `drawings/pile_schedule.xlsx`
+
+⚠ Loads are from Model 1 (single floor × 14). Full building dynamic base reactions (Model 2) require licensed STRAP. Engineer to verify core wall pile count with geotechnical engineer.
 
 ### M.4 Output Files
 

@@ -341,14 +341,16 @@ Base Phi8@200 check:  200mm < 400mm — OK
 ## RULE 9 — Concrete Cover
 
 ```
-ALL zones, ALL sides:  cover = 30 mm  (LOCKED)
+SLABS / BEAMS / COLUMNS:  cover = 30 mm  (LOCKED — engineer-confirmed)
+  Do NOT use 25mm or 45mm from generic IS 466 tables.
+  Engineer fixed 30mm for all above-grade elements.
+  Effective depth derived from this cover: d_eff = 160 mm (LOCKED — use directly)
 
-Do NOT use 25mm or 45mm from generic IS 466 tables.
-Do NOT apply different cover per exposure class.
-Engineer fixed 30mm everywhere.
-
-Effective depth derived from this cover:
-  d_eff = 160 mm  (LOCKED — use directly, do not recompute)
+PILES (כלונסאות):  cover_pile = 60 mm  (IS 466/2 §31.2.2.2 — mandatory)
+  Standard states explicitly: "כיסוי הזיון המינימלי בכלונס 60 מ"מ"
+  This OVERRIDES the general 30mm for piles.
+  Use geotechnical report value if it specifies more than 60mm.
+  ds_pile = 60 + Φ_spiral + Φ_main/2  (NOT 30 + ...)
 ```
 
 ---

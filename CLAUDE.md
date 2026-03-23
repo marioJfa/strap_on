@@ -305,31 +305,28 @@ From mario.ZIP (14-story STRAP model):
 ```
 Seismic hazard values (IS 413-2013, 10%/50 years):
   Ss  = 0.15g    (short-period spectral acceleration)
-  S1  = 0.06g    (1-second spectral acceleration)
-  (confirm exact values from IS 413 Annex A map for Netanya)
+  S1  = 0.04g    (1-second spectral acceleration — engineer-confirmed)
 
 Soil type: C (alluvial coastal)
-  Fa = 1.2   (IS 413 Table 2, short-period site coefficient, Ss ≈ 0.15)
-  Fv = 1.5   (IS 413 Table 3, long-period site coefficient, S1 ≈ 0.06 → interpolate)
+  Fa = 1.60  (IS 413 Table 2, short-period site coefficient)
+  Fv = 2.40  (IS 413 Table 3, long-period site coefficient)
 
 Design spectral accelerations:
-  SDS = Fa × Ss = 1.2 × 0.15 = 0.18 g
-  SD1 = Fv × S1 = 1.5 × 0.06 = 0.09 g
+  SDS = Fa × Ss = 1.60 × 0.15 = 0.240 g
+  SD1 = Fv × S1 = 2.40 × 0.04 = 0.096 g
 
 Importance factor: I = 1.0  (residential building, occupancy category B)
   Note: if building houses > 200 persons → I = 1.2 (check per IS 413 §204.3 Table 4)
 
 Ductility reduction factor:
-  K = 2.4  (medium ductility, flat slab + shear wall system, regular building,
-            IS 413 Table 5 row 3 — reinforced concrete shear walls)
-  (confirm with STRAP seismic setup — use K value matching model)
+  K = 1.5  (engineer-confirmed — from STRAP model setup, IS 413 Table 5)
 ```
 
 ### 4.3 Response Spectrum (IS 413 §202.3)
 
 ```
-T0  = 0.2 × SD1/SDS = 0.2 × 0.09/0.18 = 0.10 sec
-Ts  =       SD1/SDS =       0.09/0.18 = 0.50 sec
+T0  = 0.2 × SD1/SDS = 0.2 × 0.096/0.240 = 0.080 sec
+Ts  =       SD1/SDS =       0.096/0.240 = 0.400 sec
 TL  = 7.0 sec (long-period transition, IS 413 §202.3)
 
 Sa(T) piecewise:
@@ -679,28 +676,36 @@ If Z < 0 → check pull-out capacity separately
 
 ```
 Minimum reinforcement ratio (governing criterion):
-  IS 940: ρ_min = 0.5%
-  IS 466 Part 2 §31.2.2.2: for Ag between 0.5–1.0 m², As_min = 2500 mm²
-    ρ_min = 2500/(Ag) [%]  (for Ag = π×D²/4)
+  IS 466/2 §31.2.2.2 — three zones:
+    Ag ≤ 0.50 m²                   → ρ_min = 0.50%
+    0.50 m² < Ag < 1.00 m²         → interpolate between 0.50% and 0.25%;
+                                       As_min ≥ 2500 mm² in all cases
+    Ag ≥ 1.00 m²                   → ρ_min = 0.25%; As_min ≥ 2500 mm²
+
+  IS 940: ρ_min = 0.50% (governs over IS 466 for all piles in this project)
   Geotechnical report: ρ_min = 0.388% (for D=1100mm from report)
-  → Use ρ = max{0.5%, IS466, geotech} = 0.5%
+  → Governing: ρ_min = 0.50% (IS 940 controls in all cases)
 
 Longitudinal bars:
-  Min diameter: 16mm (IS 466/2), 12mm (IS 940)
+  Min diameter: 16mm (IS 466/2 §31.2.2.2); IS 940 allows Φ≥12mm → use Φ18
   Min number: 6 bars, arranged symmetrically (axisymmetric layout)
-  Max spacing between anchored bars: 200mm
-  Spacing between non-anchored: ≤ 200mm
-  Cover: 30mm (LOCKED) + note: geotechnical report may require more for bored piles
+  Max spacing between bars at pile perimeter: 200mm
+
+PILE COVER (IS 466/2 §31.2.2.2):
+  cover_pile = 60 mm  ← DIFFERENT from slab/beam/column cover (30mm)
+  The standard explicitly states: "כיסוי הזיון המינימלי בכלונס 60 מ"מ"
+  Geotechnical report may require more — use the larger value.
 
 Bar arrangement:
-  Ds = D − 2×ds   (diameter of bar ring)
-  S = π×(D − 2×ds) / n   (spacing between bars)
+  ds    = cover_pile + Φ_spiral + Φ_main/2 = 60 + 8 + Φ_main/2
+  Ds    = D − 2×ds   (diameter of bar ring)
+  S     = π × Ds / n  (arc spacing between bar centres)
 
-[Example: D=1100mm, 20Φ18, ds=30+8+9=47mm]:
+[Example: D=1100mm, 20Φ18, ds=60+8+9=77mm]:
   Ag = π×1100²/4 = 950,331 mm²
-  Ds = 1100 − 2×47 = 1006 mm
-  S = π×1006/20 = 158mm > 100mm (min for Φ18) ✓
-  ΣAs = 20×π×18²/4 = 5089 mm²  →  ρ = 5089/950331 = 0.535% > 0.5% ✓
+  Ds = 1100 − 2×77 = 946 mm
+  S = π×946/20 = 149mm  ≤ 200mm ✓
+  ΣAs = 20×π×18²/4 = 5,089 mm²  →  ρ = 5089/950331 = 0.535% > 0.5% ✓
 ```
 
 #### 5.5.4 Pile Shear Check — No Shear Reinforcement Zone
@@ -724,19 +729,26 @@ Check: VEd ≤ VRd,c  (if not → provide helical/ring shear reinforcement)
 #### 5.5.5 Pile Transverse (Helical) Reinforcement
 
 ```
-Min transverse diameter: Φh ≥ max{8mm, 0.25×ΦL} (IS 466/2 §31.2.2.2 + IS 940)
-→ Use Φ8
+Min transverse diameter (IS 466/2 §31.2.2.2):
+  Φh ≥ max{8mm, 0.25×ΦL}
+  → Φ18 main bars: max{8, 0.25×18} = max{8, 4.5} = 8mm → use Φ8
 
-Max spacing sh (IS 466/2):
-  sh ≤ min{0.25×D, 250mm} = min{275, 250} = 250mm
+Standard zone pitch (IS 466/2 §31.2.2.2):
+  sh ≤ min(2×D, 250mm)
+  For D=1000mm: min(2000, 250) = 250mm  → use Φ8@200mm (conservative)
+  For D=1100mm: min(2200, 250) = 250mm  → use Φ8@200mm
+  [Note: old formula min(0.25×D, 250mm) was incorrect — correct is min(2×D, 250mm)]
 
-Min spacing per IS 940 + geotechnical report:
-  sh ≤ 250mm (standard zone)
-  sh_top ≤ 120mm (top 1.2m of pile, per IS 413)
+Top confinement zone (IS 466/2 §31.2.2.2 + IS 413):
+  Length:   h_top ≥ max(2×D, 1500mm)
+    D=1000mm → max(2000, 1500) = 2000mm = 2.0m
+    D=1100mm → max(2200, 1500) = 2200mm = 2.2m
+  IS 466/2 pitch limit:   sh_top ≤ 0.5 × sh_standard = 0.5 × 250 = 125mm
+  IS 413 seismic tightens: sh_top ≤ 100mm  (governs)
 
 Design spiral pitch:
-  Top zone (0 to −2.2m):  Φ8@100mm  (confinement + IS 413 requirement)
-  Lower zone (−2.2m to tip): Φ8@200mm
+  Top zone  (pile head to −h_top):  Φ8 @ 100 mm  (IS 413 seismic governs)
+  Lower zone (−h_top to pile tip):  Φ8 @ 200 mm  (standard zone)
 ```
 
 #### 5.5.6 Pile Pull-out (Uplift) Check
@@ -909,9 +921,9 @@ Content:
 | 10 | Support reactions envelope | `.xlsx` | 5.2 | ✅ Done (base_reactions_envelope.xlsx) |
 | 11 | Column design drawing | `.png`+`.dxf` | 5.3 | 🔲 |
 | 12 | Core wall design drawings (K1, K2) | `.png`+`.dxf` | 5.4 | 🔲 |
-| 13 | Pile plan drawing | `.png`+`.dxf` | 5.5 + 6.2 | 🔲 |
-| 14 | Pile cross-section + head detail | `.png`+`.dxf` | 5.5 | 🔲 |
-| 15 | Pile schedule | `.xlsx` | 6.4 | 🔲 |
+| 13 | Pile plan drawing | `.png`+`.dxf` | 5.5 + 6.2 | ✅ Done (pile_plan.png/dxf — 71 clusters, 85 piles) |
+| 14 | Pile cross-section + head detail | `.png`+`.dxf` | 5.5 | ✅ Done (pile_design_ph5.png) |
+| 15 | Pile schedule | `.xlsx` | 6.4 | ✅ Done (pile_schedule.xlsx) |
 | 16 | Beam-column connection detail | `.png`+`.dxf` | 7.1 | 🔲 |
 | 17 | Wall-slab connection detail | `.png`+`.dxf` | 7.2 | 🔲 |
 | 18 | Elevator core section | `.png`+`.dxf` | 7.3 | 🔲 |
