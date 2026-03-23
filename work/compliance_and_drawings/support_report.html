@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+<title>Support Structures & Seismic Report</title>
+<style>
+  body {font-family:'Segoe UI',Arial,sans-serif;max-width:1300px;margin:30px auto;padding:0 20px;color:#222;}
+  h1 {color:#1a3a6b;border-bottom:3px solid #1a3a6b;padding-bottom:8px;}
+  h2 {color:#2c5f9e;margin-top:30px;}
+  table {border-collapse:collapse;width:100%;margin:12px 0;font-size:0.88em;}
+  th {background:#1a3a6b;color:white;padding:7px 10px;text-align:left;}
+  td {padding:6px 10px;border-bottom:1px solid #ddd;}
+  tr:nth-child(even) {background:#f9f9f9;}
+  .grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:16px;margin:16px 0;}
+  .card {background:white;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);overflow:hidden;}
+  .card img {width:100%;cursor:pointer;}
+  .card-body {padding:10px 14px;}
+  .card-title {font-weight:bold;color:#1a3a6b;font-size:.93em;}
+  .card-std {font-size:.78em;color:#999;font-style:italic;margin-top:3px;}
+  .box {background:#eef4ff;border-left:4px solid #2c5f9e;padding:12px 16px;margin:12px 0;border-radius:0 6px 6px 0;}
+  .warn {background:#fff8ee;border-left:4px solid #e67e00;padding:12px 16px;margin:12px 0;border-radius:0 6px 6px 0;}
+  .summary {display:flex;gap:14px;flex-wrap:wrap;margin:16px 0;}
+  .stat {background:white;border-radius:8px;padding:12px 18px;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,.08);min-width:120px;}
+  .stat .num {font-size:1.9em;font-weight:bold;}
+  footer {margin-top:50px;font-size:.8em;color:#999;border-top:1px solid #ddd;padding-top:16px;text-align:center;}
+</style>
+</head>
+<body>
+<h1>Support Structures, Seismic & Foundation Report</h1>
+<p><strong>Project:</strong> 14-Story RC Building | IS 466 / IS 413 / IS 13080<br>
+<strong>Floor model:</strong> mario0 — 574 support nodes | <strong>Generated:</strong> 2026-03-14</p>
+
+<div class="summary">
+  <div class="stat"><div class="num">459</div><div style="font-size:.8em;color:#666">Support nodes</div></div>
+  <div class="stat"><div class="num">422</div><div style="font-size:.8em;color:#666">Columns</div></div>
+  <div class="stat"><div class="num">28</div><div style="font-size:.8em;color:#666">Walls</div></div>
+  <div class="stat"><div class="num">9</div><div style="font-size:.8em;color:#666">Cores/Heavy</div></div>
+  <div class="stat"><div class="num">6246</div><div style="font-size:.8em;color:#666">Base shear (kN)</div></div>
+  <div class="stat"><div class="num">1.24</div><div style="font-size:.8em;color:#666">T1 (s)</div></div>
+</div>
+
+<div class="warn">
+<strong>Note:</strong> Axial loads are estimated as floor reaction × 14 floors.
+The full 3D building model (mario.ZIP model 2) contains seismic results but requires the STRAP Dynamic module license.
+Seismic forces below are calculated analytically per IS 413 equivalent static method.
+</div>
+
+<h2>IS 413 Seismic Parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Value</th><th>Reference</th></tr>
+<tr><td>Seismic zone</td><td>2A (Netanya coastal)</td><td>IS 413 Annex B</td></tr>
+<tr><td>Ground acceleration ag</td><td>0.1g = 0.981 m/s²</td><td>IS 413 Table 1</td></tr>
+<tr><td>Importance factor γI</td><td>1.0</td><td>IS 413 (residential)</td></tr>
+<tr><td>Behaviour factor q</td><td>3.5</td><td>IS 413 Table 5.1 (ductile RC)</td></tr>
+<tr><td>Soil factor S</td><td>1.15</td><td>IS 413 (Type C soil)</td></tr>
+<tr><td>Natural period T1</td><td>1.237 s</td><td>IS 413 §6.3 — Ct×H^0.75</td></tr>
+<tr><td>Design spectrum Sd(T1)</td><td>0.0398g</td><td>IS 413 §5</td></tr>
+<tr><td>Total seismic weight W</td><td>184482 kN = 184.5 MN</td><td>G + 0.3Q × 14 floors</td></tr>
+<tr><td><strong>Base shear Fb</strong></td><td><strong>6246 kN = 6.25 MN</strong></td><td>IS 413 §6.4 — Sd(T1)×W×λ</td></tr>
+<tr><td>Base shear / Weight</td><td>3.39%</td><td>IS 413 check</td></tr>
+</table>
+
+<h2>Column & Foundation Design Summary (Top 20)</h2>
+<table>
+<tr><th>Node</th><th>Fz floor (kN)</th><th>N_Ed 14f (kN)</th><th>Min col size</th><th>NRd (kN)</th><th>Col OK</th><th>Footing B×L (m)</th><th>Foundation type</th></tr>
+<tr>
+          <td>27</td><td>830</td><td>11624</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:red">✗</td>
+          <td>8.81×8.81</td><td>Pile cap</td>
+        </tr><tr>
+          <td>747</td><td>769</td><td>10768</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:red">✗</td>
+          <td>8.48×8.48</td><td>Pile cap</td>
+        </tr><tr>
+          <td>6114</td><td>761</td><td>10648</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:red">✗</td>
+          <td>8.43×8.43</td><td>Pile cap</td>
+        </tr><tr>
+          <td>34</td><td>749</td><td>10490</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:red">✗</td>
+          <td>8.37×8.37</td><td>Pile cap</td>
+        </tr><tr>
+          <td>50</td><td>628</td><td>8786</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:red">✗</td>
+          <td>7.66×7.66</td><td>Pile cap</td>
+        </tr><tr>
+          <td>71</td><td>617</td><td>8634</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:red">✗</td>
+          <td>7.60×7.60</td><td>Pile cap</td>
+        </tr><tr>
+          <td>53</td><td>603</td><td>8436</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:red">✗</td>
+          <td>7.51×7.51</td><td>Pile cap</td>
+        </tr><tr>
+          <td>29</td><td>526</td><td>7359</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:red">✗</td>
+          <td>7.01×7.01</td><td>Combined</td>
+        </tr><tr>
+          <td>57</td><td>521</td><td>7301</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:red">✗</td>
+          <td>6.99×6.99</td><td>Combined</td>
+        </tr><tr>
+          <td>32</td><td>490</td><td>6862</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:red">✗</td>
+          <td>6.77×6.77</td><td>Combined</td>
+        </tr><tr>
+          <td>69</td><td>379</td><td>5305</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:green">✓</td>
+          <td>5.96×5.96</td><td>Combined</td>
+        </tr><tr>
+          <td>51</td><td>365</td><td>5108</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:green">✓</td>
+          <td>5.85×5.85</td><td>Combined</td>
+        </tr><tr>
+          <td>28</td><td>354</td><td>4953</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:green">✓</td>
+          <td>5.76×5.76</td><td>Combined</td>
+        </tr><tr>
+          <td>4674</td><td>346</td><td>4849</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:green">✓</td>
+          <td>5.70×5.70</td><td>Combined</td>
+        </tr><tr>
+          <td>33</td><td>344</td><td>4821</td>
+          <td>60×60</td>
+          <td>6704</td><td style="color:green">✓</td>
+          <td>5.68×5.68</td><td>Combined</td>
+        </tr><tr>
+          <td>4046</td><td>295</td><td>4136</td>
+          <td>50×50</td>
+          <td>4656</td><td style="color:green">✓</td>
+          <td>5.26×5.26</td><td>Combined</td>
+        </tr><tr>
+          <td>146</td><td>275</td><td>3847</td>
+          <td>50×50</td>
+          <td>4656</td><td style="color:green">✓</td>
+          <td>5.08×5.08</td><td>Combined</td>
+        </tr><tr>
+          <td>145</td><td>264</td><td>3696</td>
+          <td>50×50</td>
+          <td>4656</td><td style="color:green">✓</td>
+          <td>4.98×4.98</td><td>Combined</td>
+        </tr><tr>
+          <td>149</td><td>259</td><td>3629</td>
+          <td>50×50</td>
+          <td>4656</td><td style="color:green">✓</td>
+          <td>4.93×4.93</td><td>Combined</td>
+        </tr><tr>
+          <td>44</td><td>258</td><td>3613</td>
+          <td>50×50</td>
+          <td>4656</td><td style="color:green">✓</td>
+          <td>4.92×4.92</td><td>Combined</td>
+        </tr>
+</table>
+
+<h2>Foundation Parameters</h2>
+<div class="box">
+<strong>Allowable soil bearing capacity:</strong> qall = 150 kPa assumed (Type C alluvial coastal soil).
+Geotechnical report required for final design.<br>
+<strong>Pile zone:</strong> N_Ed > 8,000 kN → Pile cap + piles recommended (dia 600mm, L≈12m in coastal soil).<br>
+<strong>Combined footing:</strong> N_Ed 3,000–8,000 kN → Combined or strip footing.<br>
+<strong>Pad footing:</strong> N_Ed < 3,000 kN → Isolated pad footing.<br>
+IS 466 §8.2 + IS 13080
+</div>
+
+<h2>Structural Drawings</h2>
+<div class="grid">
+  <div class="card">
+    <a href="support_structures/support_layout.png" target="_blank"><img src="support_structures/support_layout.png"></a>
+    <div class="card-body"><div class="card-title">Support Layout Plan</div>
+    <div class="card-std">DWG S-SUP | IS 466 §5 | 459 supports mapped</div></div>
+  </div>
+  <div class="card">
+    <a href="support_structures/column_axial_loads.png" target="_blank"><img src="support_structures/column_axial_loads.png"></a>
+    <div class="card-body"><div class="card-title">Column Axial Load Distribution (14 floors)</div>
+    <div class="card-std">DWG S-AX | IS 466 §5 | Gravity accumulation</div></div>
+  </div>
+  <div class="card">
+    <a href="support_structures/seismic_analysis.png" target="_blank"><img src="support_structures/seismic_analysis.png"></a>
+    <div class="card-body"><div class="card-title">Seismic Analysis — IS 413 Equivalent Static</div>
+    <div class="card-std">DWG S-EQ | IS 413 Zone 2A | Fb=6246kN T1=1.24s</div></div>
+  </div>
+  <div class="card">
+    <a href="support_structures/column_design.png" target="_blank"><img src="support_structures/column_design.png"></a>
+    <div class="card-body"><div class="card-title">Column Design — N-M Interaction</div>
+    <div class="card-std">DWG S-COL | IS 466 §5 | Top 6 most loaded supports</div></div>
+  </div>
+  <div class="card">
+    <a href="support_structures/foundation_plan.png" target="_blank"><img src="support_structures/foundation_plan.png"></a>
+    <div class="card-body"><div class="card-title">Foundation Plan (Indicative)</div>
+    <div class="card-std">DWG S-FND | IS 466 §8 + IS 13080 | qall=150kPa</div></div>
+  </div>
+</div>
+
+<footer>Support Structures & Seismic Report | mario0 Floor Model × 14 Floors | IS 466 / IS 413 / IS 13080 | 2026-03-14</footer>
+</body></html>

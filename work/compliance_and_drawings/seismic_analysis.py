@@ -8,7 +8,7 @@ Story weights from floor area × load intensities, cross-checked vs reactions.cs
 Engineer-confirmed T = 0.865 s
 """
 
-import math
+import os, math
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -457,7 +457,7 @@ html = f"""<!DOCTYPE html>
 </html>
 """
 
-output_path = "work/compliance_and_drawings/seismic_phase4_report.html"
+output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seismic_phase4_report.html")
 with open(output_path, "w", encoding="utf-8") as f:
     f.write(html)
 

@@ -1,6 +1,6 @@
 # CALCULATIONS_REF.md — Personal Reference File
 ## Project: Aya_Strap | 14-Story RC Building, Netanya
-## Last updated: 2026-03-22
+## Last updated: 2026-03-23
 
 ---
 
@@ -284,6 +284,78 @@ replace with STRAP CQC per-story deflections (requires dynamic stbatch licence).
 stbatch exit codes: 66 = OK, 5 = licence/lock error, 39 = partial.
 Model 2 result access (RESLT002.DAT, DFRES002.DAT) blocked by trial restriction.
 Workaround: IS 413 equivalent static method used for Phase 4.
+
+---
+
+---
+
+## M. PHASE 5 — VERTICAL ELEMENT DESIGN (IS 466/2 + IS 413 + IS 940, 2026-03-22)
+
+Source: `work/compliance_and_drawings/phase5_design.py`
+Reactions: mario_building Model 1 (single-floor × 14 — approximate; Model 2 blocked by trial)
+K = **1.5** (engineer-confirmed, from STRAP model setup)
+
+### M.1 Column Design (Node 28, X=2.83m Y=15.16m — isolated COL, 0 neighbours)
+
+| Parameter | Value | Notes |
+|-----------|-------|-------|
+| Section | 400×1100 mm | b×h, CLAUDE.md reference |
+| fcd / fyd | 13 / 435 MPa | LOCKED |
+| Nd (accumulated) | **4,953 kN** | 353.8 kN/floor × 14 |
+| As_min | 3,048 mm² | 0.008×Nd/fcd governs |
+| Bars provided | **20Φ14 = 3,079 mm²** | ρ = 0.70% |
+| NRd | **5,615 kN** | 0.8×(Ag×fcd + As×(fyd−fcd)) |
+| Utilisation Nd/NRd | **0.882** | ✓ PASS |
+| λ slenderness | 12.7 | < 20 ✓ |
+| Stirrups | Φ8@220 std / Φ8@130 conf | l₁ = 1,100 mm |
+| Md_cap / M_Ed | 128.2 / 99.1 kNm | ✓ PASS (min eccentricity) |
+
+### M.2 Core Wall Design (Node 27, X=2.83m Y=11.60m — WALL, 2 neighbours)
+
+| Parameter | Value | Notes |
+|-----------|-------|-------|
+| Wall dims | bw=250 mm, Lw=6,000 mm | |
+| Vertical bars | 2×Φ10@200 each face | ρv = 0.314% > 0.25% ✓ |
+| Horizontal bars | **2×Φ10@100 each face** | ρh = 0.628% > 0.25% ✓ |
+| Boundary bars | 6Φ20 concentrated | As = 1,885 mm² ✓ |
+| V_Ed (seismic) | 3,028 kN | 30% of V_base = 10,092 kN (rough) |
+| VRd,s | **3,653 kN** | ✓ PASS (upgraded from Φ8@150 → Φ10@100) |
+| τ_Ed / τ_max | 2.04 / 2.60 MPa | ✓ PASS |
+| Lap splice (Φ20) | lv = 2,544 mm | top-cast, α₂=2.0 |
+
+⚠ V_Ed is approximate (30% of equivalent-static base shear). Verify with actual wall forces from Model 2 (dynamic licence required).
+
+### M.3 Pile Design (Node 28 — same isolated column)
+
+| Parameter | Value | Notes |
+|-----------|-------|-------|
+| P_service | 2,618 kN = 267 tf | 187.0 kN/floor × 14 |
+| Pile selected | **D=1,000 mm** | P_allow = 276 tf = 2,708 kN |
+| Utilisation | **0.967** | ✓ PASS |
+| IS 940 Z | 793 tf | > 0 → compression ✓ |
+| Longitudinal bars | **16Φ18** | ρ = 0.518% > 0.5% ✓ |
+| Bar ring Ds | 906 mm | spacing 178 mm > 100 mm ✓ |
+| Helical | Φ8@100 (top 2.2m) / Φ8@200 | IS 413 confinement |
+| VRd,c | 362 kN > Vh = 110 kN | ✓ PASS |
+
+### M.4 Output Files
+
+| File | Contents |
+|------|----------|
+| `work/compliance_and_drawings/phase5_design.py` | Design script |
+| `work/compliance_and_drawings/phase5_report.html` | HTML report |
+| `work/compliance_and_drawings/drawings/column_design_ph5.png` | Column drawing |
+| `work/compliance_and_drawings/drawings/wall_design_ph5.png` | Wall drawing |
+| `work/compliance_and_drawings/drawings/pile_design_ph5.png` | Pile drawing |
+| `work/compliance_and_drawings/reactions_report.html` | Per-node reactions table (declustered) |
+
+### M.5 Key Bugs Fixed in Phase 5
+
+| # | Bug | Fix |
+|---|-----|-----|
+| 1 | Union-find clustering chain-linked wall nodes into super-clusters (Fdmax=6,147 kN) | Switched to individual node approach; classify by neighbour count |
+| 2 | Wall shear FAIL: Φ8@150 gave VRd,s=1,559 kN < V_Ed=3,028 kN | Upgraded to Φ10@100 → VRd,s=3,653 kN ✓ |
+| 3 | fcd=20, fyd=347 in existing scripts — wrong | phase5_design.py uses LOCKED fcd=13, fyd=435 |
 
 ---
 

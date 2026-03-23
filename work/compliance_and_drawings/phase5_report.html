@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+<title>Phase 5 — Vertical Element Design | Aya Strap</title>
+<style>
+body{font-family:Arial,sans-serif;font-size:12px;margin:20px auto;max-width:1400px;color:#222}
+h1{font-size:16px;color:#1a3a6b;border-bottom:3px solid #1a3a6b;padding-bottom:6px}
+h2{font-size:13px;color:#2c5fa0;margin-top:24px;border-bottom:1px solid #aac;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;margin-bottom:18px;font-size:11.5px}
+th{background:#2c5fa0;color:#fff;padding:5px 9px;text-align:left}
+td{padding:4px 9px;border-bottom:1px solid #ddd}
+tr:nth-child(even){background:#f5f8ff}
+.ok{color:#006600;font-weight:bold} .fail{color:#cc0000;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.card{background:#fff;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.12);overflow:hidden}
+.card img{width:100%}
+.card-body{padding:8px 12px}
+.card-title{font-weight:bold;color:#1a3a6b;font-size:11.5px}
+.card-sub{font-size:10px;color:#888;margin-top:2px}
+.warn{background:#fff8e0;border-left:4px solid #e0a000;padding:10px 14px;margin:10px 0;border-radius:0 5px 5px 0;font-size:11.5px}
+.info{background:#e8f4ff;border-left:4px solid #2c5fa0;padding:10px 14px;margin:10px 0;border-radius:0 5px 5px 0;font-size:11.5px}
+.meta{color:#666;font-size:11px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<h1>Phase 5 — Vertical Element Design Report</h1>
+<div class="meta">
+IS 466 Part 2 | IS 413-2013 | IS 940 Part 1 |
+Reactions: mario_building Model 1 (single-floor × 14 floors) |
+All material constants: ENGINEERING_RULES.md §A (LOCKED)
+</div>
+
+<div class="warn">⚠ <b>Reaction note:</b>
+Design loads = single-floor reaction × 14 floors (linear accumulation).
+Full building base reactions from STRAP Model 2 blocked by trial licence.
+Conservative for columns; for piles, geotechnical report required to confirm P_allow.
+</div>
+<div class="info"><b>LOCKED constants used:</b>
+fcd = 13.0 MPa | fyd = 435.0 MPa | fbd_bot = 2.45 MPa | fbd_top = 1.71 MPa | cover = 30 mm
+</div>
+
+<h2>§5.3 Column Design — 500×2000 mm Critical Column</h2>
+<table>
+<tr><th>Parameter</th><th>Formula</th><th>Value</th><th>Status</th></tr>
+<tr><td>Design axial Nd</td><td>Fdmax(1 floor) × 14</td><td><b>10490 kN</b></td><td>—</td></tr>
+<tr><td>Gross area Ag</td><td>b × h</td><td>100.0 cm²</td><td>—</td></tr>
+<tr><td>As_min (axial)</td><td>0.008 × Nd / fcd</td><td>6456 mm²</td><td>—</td></tr>
+<tr><td>Longitudinal bars</td><td>42Φ14</td><td>6465 mm²  ρ=0.65%</td><td class="ok">OK</td></tr>
+<tr><td>NRd (compression)</td><td>0.8×(Ag×fcd + As×(fyd-fcd))</td><td><b>12583 kN</b></td><td class="ok">OK ✓</td></tr>
+<tr><td>Utilisation Nd/NRd</td><td>—</td><td>0.834</td><td class="ok">OK</td></tr>
+<tr><td>Slenderness λ</td><td>l₀/i  (l₀=0.7×l_clear)</td><td>5.8</td><td class="ok">OK λ≤20 ✓</td></tr>
+<tr><td>Stirrup spacing (std)</td><td>min(b, 16ΦL, 250)</td><td>Φ8@220 mm</td><td>—</td></tr>
+<tr><td>Stirrup (conf.zone)</td><td>0.6 × S_std</td><td>Φ8@130 mm</td><td>—</td></tr>
+<tr><td>Confinement zone l₁</td><td>max(h, l_c/6, 450)</td><td>2000 mm</td><td>—</td></tr>
+<tr><td>Md_capacity</td><td>IS 466/2 §5.4.4</td><td>535.6 kNm</td><td>—</td></tr>
+<tr><td>M_Ed (min ecc)</td><td>Nd × e_min</td><td>209.8 kNm</td><td class="ok">OK ✓</td></tr>
+</table>
+
+<h2>§5.4 Core Wall Design — 250 mm wall, node 34 at X=2.84 m</h2>
+<table>
+<tr><th>Parameter</th><th>Value</th><th>Min Required</th><th>Status</th></tr>
+<tr><td>Vertical bars (each face)</td><td>2×Φ10@200 mm</td><td>ρv ≥ 0.25%</td><td class="ok">ρv=0.314% ✓</td></tr>
+<tr><td>Horizontal bars (each face)</td><td>2×Φ10@100 mm</td><td>ρh ≥ 0.25%</td><td class="ok">ρh=0.628% ✓</td></tr>
+<tr><td>Boundary conc. bars</td><td>6Φ20 at each end</td><td>0.001×bw×Lw</td><td class="ok">OK ✓</td></tr>
+<tr><td>Bar spacing (horiz)</td><td>100 mm</td><td>≤min(bw,200)</td><td class="ok">OK ✓</td></tr>
+<tr><td>Vertical lap splice (Φ20)</td><td>2544 mm</td><td>—</td><td class="ok">OK</td></tr>
+<tr><td>V_Ed (IS 413, 30% V_base)</td><td>3028 kN</td><td>—</td><td>—</td></tr>
+<tr><td>VRd,s (horiz bars)</td><td>3653 kN</td><td>≥ V_Ed</td><td class="ok">OK ✓</td></tr>
+</table>
+
+<h2>§5.5 Pile Design — D=1100 mm Bored Pile</h2>
+<table>
+<tr><th>Parameter</th><th>Value</th><th>Reference</th><th>Status</th></tr>
+<tr><td>P_service (14 floors)</td><td><b>5861 kN = 597 tf</b></td><td>Shirot×14</td><td>—</td></tr>
+<tr><td>P_allow (IS 940 table)</td><td>2884 kN</td><td>IS 940 §3.7.3.6</td><td class="fail">FAIL ✗</td></tr>
+<tr><td>Utilisation</td><td>2.032</td><td>—</td><td class="ok">OK</td></tr>
+<tr><td>Ag</td><td>950.3 cm²</td><td>—</td><td>—</td></tr>
+<tr><td>ρ_min (IS 940)</td><td>0.50%</td><td>IS 940</td><td>—</td></tr>
+<tr><td>Longitudinal bars</td><td>20Φ18  As=5089 mm²</td><td>IS 466/2 §31</td><td class="ok">ρ=0.536% ✓</td></tr>
+<tr><td>Ds (bar ring)</td><td>1006 mm</td><td>—</td><td>—</td></tr>
+<tr><td>Bar spacing</td><td>158 mm</td><td>≥100 mm</td><td class="ok">OK ✓</td></tr>
+<tr><td>Top zone stirrups</td><td>Φ8@100 (0–2200 mm)</td><td>IS 413 req.</td><td>—</td></tr>
+<tr><td>Standard stirrups</td><td>Φ8@200</td><td>≤250 mm</td><td class="ok">OK ✓</td></tr>
+<tr><td>VRd,c (pile shear)</td><td>436 kN</td><td>IS 466/1 §5.8</td><td class="ok">OK ✓</td></tr>
+</table>
+
+<h2>Drawings</h2>
+<div class="grid">
+<div class="card">
+  <img src="column_design_ph5.png" onclick="window.open('column_design_ph5.png','_blank')" style="cursor:pointer" alt="Column Design — Elevation + N-M Diagram">
+  <div class="card-body"><div class="card-title">Column Design — Elevation + N-M Diagram</div>
+  <div class="card-sub">IS 466/2 §28 | 500×2000 mm | fcd=13.0 fyd=435.0</div></div></div>
+<div class="card">
+  <img src="wall_design_ph5.png" onclick="window.open('wall_design_ph5.png','_blank')" style="cursor:pointer" alt="Core Wall Design">
+  <div class="card-body"><div class="card-title">Core Wall Design</div>
+  <div class="card-sub">IS 413 §404 + IS 466/2 §29 | bw=250 mm</div></div></div>
+<div class="card">
+  <img src="pile_design_ph5.png" onclick="window.open('pile_design_ph5.png','_blank')" style="cursor:pointer" alt="Pile Design — Cross-section + Elevation">
+  <div class="card-body"><div class="card-title">Pile Design — Cross-section + Elevation</div>
+  <div class="card-sub">IS 940 + IS 466/2 §31 | D=1100 mm | P=5861 kN</div></div></div>
+</div>
+
+<div class="info" style="margin-top:20px">
+<b>Open items before final submission (from CLAUDE.md ⚠):</b><br>
+1. Engineer must confirm K = 1.5 vs 2.4 for IS 413 (changes V_base by 60%)<br>
+2. Live load = 0.15 t/m² — BELOW IS 1225 minimum 0.20 t/m² — confirm with engineer<br>
+3. Pile capacities must come from site-specific geotechnical report (not table estimates)<br>
+4. Full building base reactions (STRAP Model 2) required for final foundation sizing<br>
+5. Column section dimensions to be confirmed from actual STRAP GEOIN002.DAT column properties
+</div>
+
+<div class="meta" style="margin-top:20px;border-top:1px solid #ccc;padding-top:8px">
+Generated: phase5_design.py | Aya_Strap Phase 5 | IS 466/2 + IS 413 + IS 940 | 2026-03-22
+</div>
+</body></html>

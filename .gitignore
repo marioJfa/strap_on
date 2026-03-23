@@ -1,4 +1,64 @@
+# ── Binary / archive files ──────────────────────────────────────
 command.txt
-/1/
 mario.ZIP
+mario2.ZIP
+mario0.ZIP
+*.zip
+*.ZIP
+*.dwg
+*.DBG
+
+# ── STRAP model folders (large binaries) ────────────────────────
+/1/
 /work/mario0_compliant
+work/mario2_beamd/
+work/mario_building/
+work/new_model/model/
+work/new_model/__pycache__/
+work/new_model/run_new_model.dat
+model2export
+model2export/
+model2 export/
+model2_export/
+new_M/
+
+# ── STRAP CSV exports (re-exportable via stbatch) ───────────────
+work/new_model/exported/
+work/exported_building/
+work/exported_compliant/
+
+# ── Older / superseded HTML outputs ─────────────────────────────
+work/compliance_and_drawings/compliance_report.html
+work/compliance_and_drawings/seismic_report.html
+work/compliance_and_drawings/ספר_חישובים_סופי 1.html
+
+# ── Older drawings (pre-2026-03-23, regenerable from scripts) ───
+work/compliance_and_drawings/drawings/As_bot_X.png
+work/compliance_and_drawings/drawings/As_bot_Y.png
+work/compliance_and_drawings/drawings/As_top_X.png
+work/compliance_and_drawings/drawings/As_top_Y.png
+work/compliance_and_drawings/drawings/beam_moment_diagram.png
+work/compliance_and_drawings/drawings/deflection_plan.png
+work/compliance_and_drawings/drawings/moment_zones_plan.png
+work/compliance_and_drawings/drawings/reactions_diagram.png
+work/compliance_and_drawings/drawings/slab_section_detail.png
+work/compliance_and_drawings/drawings/seismic/
+
+# ── Generated Excel files ────────────────────────────────────────
+*.xlsx
+
+# ── References (kept locally, not committed) ────────────────────
+work/references/
+extras/
+
+# ── stbatch scripts (local paths — not portable) ────────────────
+work/strap_scripts/
+
+# ── Temp / scratch ───────────────────────────────────────────────
+work/new_model/_tmp_run.dat
+work/new_model/bar_layout.py
+work/new_model/bar_schedule.py
+work/new_model/index.html
+
+# ── Claude local settings ────────────────────────────────────────
+.claude/settings.local.json
